@@ -63,6 +63,10 @@ assert(Array.isArray(manifest.icons) && manifest.icons.some(icon => icon.purpose
 assert(manifest.icons.some(icon => icon.purpose === "maskable") && manifest.icons.some(icon => icon.sizes === "512x512"), "Icônes PWA raster 512 et maskable requises");
 await Promise.all(manifest.icons.map(icon => access(icon.src)));
 await access("icons/apple-touch-icon.png");
+for (const art of ["art/emblem.webp", "art/seal.webp", ...[...Array(12)].map((_, i) => `art/contracts/protocol-${String(i + 1).padStart(2, "0")}.webp`), "art/contracts/random.webp", "art/contracts/sandbox.webp"]) {
+  await access(art);
+  assert(serviceWorker.includes(`"./${art}"`), `${art} doit être précaché`);
+}
 const rasterSprites = [...new Set([...game.matchAll(/icon: "(\w+)"/g)].map(match => match[1]))].concat("rifleScoped");
 assert(rasterSprites.length >= 26, "La liste des icônes d’objets est introuvable");
 for (const sprite of rasterSprites) {
@@ -70,7 +74,7 @@ for (const sprite of rasterSprites) {
   assert(serviceWorker.includes(`"./sprites/${sprite}.webp"`), `sprites/${sprite}.webp doit être précaché`);
 }
 
-assert(serviceWorker.includes('const CACHE = "black-case-v10"'), "Version de cache PWA inattendue");
+assert(serviceWorker.includes('const CACHE = "black-case-v11"'), "Version de cache PWA inattendue");
 assert(serviceWorker.includes("self.skipWaiting()") && serviceWorker.includes("self.clients.claim()"), "Le cycle de mise à jour du service worker est incomplet");
 assert(serviceWorker.includes('request.mode === "navigate"'), "Le repli de navigation hors ligne est absent");
 for (const file of requiredFiles.filter(file => !["service-worker.js", "vercel.json"].includes(file))) {
@@ -83,4 +87,4 @@ assert(headers.includes("/service-worker.js") && headers.includes("must-revalida
 assert(headers.includes("/manifest.webmanifest") && headers.includes("application/manifest+json"), "Le manifeste doit recevoir son type MIME");
 assert(headers.includes("X-Frame-Options") && headers.includes("Permissions-Policy"), "Les en-têtes de sécurité attendus sont absents");
 
-console.log("VERIFY_OK: noyau, 12 contrats, 3 modes, sauvegarde V2 et shell PWA v10 validés.");
+console.log("VERIFY_OK: noyau, 12 contrats, 3 modes, sauvegarde V2 et shell PWA v11 validés.");

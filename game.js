@@ -13,6 +13,7 @@
     contractsOverlay: $("#contractsOverlay"),
     helpOverlay: $("#helpOverlay"),
     resultOverlay: $("#resultOverlay"),
+    resultCard: $("#resultOverlay .result-card"),
     caseBoard: $("#caseBoard"),
     storageBoard: $("#storageBoard"),
     dragGhost: $("#dragGhost"),
@@ -1282,6 +1283,8 @@
     if (state.mode !== "campaign" || progressionSaved) clearActiveSession();
 
     dom.resultSeal.textContent = rank;
+    dom.resultCard.classList.add("has-art");
+    dom.resultCard.style.setProperty("--art", `url("${contractArt(state.level)}")`);
     dom.resultTitle.textContent = rank === "S" ? "Chargement exemplaire" : rank === "A" ? "Chargement approuvé" : rank === "B" ? "Mission accomplie" : "Chargement acceptable";
     dom.resultSummary.textContent = progress.campaignComplete && state.levelIndex >= CAMPAIGN.length - 1
       ? "Campagne terminée. Le Protocole noir est maîtrisé."
@@ -1556,6 +1559,11 @@
     dom.validateButton.disabled = locked;
   }
 
+  // Illustration générée du contrat (scripts/generate-art.py).
+  function contractArt(level) {
+    return `art/contracts/${level.id.startsWith("random-") ? "random" : level.id}.webp`;
+  }
+
   function renderContracts() {
     dom.contractsGrid.replaceChildren();
     const fragment = document.createDocumentFragment();
@@ -1564,7 +1572,8 @@
       const best = progress.best[level.id];
       const button = document.createElement("button");
       button.type = "button";
-      button.className = `contract-card${state?.mode === "campaign" && state.level.id === level.id ? " is-current" : ""}`;
+      button.className = `contract-card has-art${state?.mode === "campaign" && state.level.id === level.id ? " is-current" : ""}`;
+      button.style.setProperty("--art", `url("${contractArt(level)}")`);
       button.dataset.number = String(level.number).padStart(2, "0");
       button.disabled = !unlocked;
       button.dataset.levelIndex = String(level.number - 1);

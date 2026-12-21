@@ -28,7 +28,7 @@
 
     <header class="topbar">
       <button id="brandButton" class="brand" type="button" aria-label="Retour au menu principal">
-        <span class="brand-mark" aria-hidden="true">▦</span>
+        <span class="brand-mark" aria-hidden="true"><img src="art/emblem.webp" alt="" /></span>
         <span>
           <strong>BLACK CASE</strong>
           <small>INVENTORY PROTOCOL</small>
@@ -169,7 +169,7 @@
     <section id="startScreen" class="overlay start-screen" role="dialog" aria-modal="true" aria-labelledby="startTitle" tabindex="-1">
       <div class="start-card">
         <div class="title-lockup">
-          <span class="logo-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <img class="logo-emblem" src="art/emblem.webp" alt="" aria-hidden="true" />
           <div>
             <span class="eyebrow">TACTICAL PACKING GAME</span>
             <h1 id="startTitle">BLACK CASE</h1>
@@ -180,8 +180,8 @@
         <div class="menu-actions">
           <button id="newCampaignButton" class="menu-button primary" type="button"><strong>Recommencer la campagne</strong><span>Protocole 01, records conservés</span></button>
           <button id="continueButton" class="menu-button" type="button"><strong>Continuer</strong><span id="continueLabel">Aucune progression</span></button>
-          <button id="randomButton" class="menu-button" type="button"><strong>Contrat aléatoire</strong><span>Nouvelle cargaison à chaque partie</span></button>
-          <button id="sandboxButton" class="menu-button" type="button"><strong>Bac à sable</strong><span>Grande mallette, aucune pression</span></button>
+          <button id="randomButton" class="menu-button has-art" style="--art: url('art/contracts/random.webp')" type="button"><strong>Contrat aléatoire</strong><span>Nouvelle cargaison à chaque partie</span></button>
+          <button id="sandboxButton" class="menu-button has-art" style="--art: url('art/contracts/sandbox.webp')" type="button"><strong>Bac à sable</strong><span>Grande mallette, aucune pression</span></button>
         </div>
         <div class="start-footer">
           <span>Jeu original hors ligne</span>
