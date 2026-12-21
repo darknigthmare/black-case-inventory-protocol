@@ -40,7 +40,7 @@ Puis ouvrir `http://localhost:8080`.
 - Progression de campagne non régressive, records par contrat et état de campagne terminée.
 - Interface responsive compatible souris, clavier et tactile, avec dialogues modaux, focus restauré et objectifs détaillés.
 - Sons procéduraux sans ressource externe.
-- Fonctionnement hors ligne et manifeste PWA (icônes SVG, PNG 192/512, maskable et Apple, image de partage social).
+- Fonctionnement hors ligne et manifeste PWA (icônes PNG 48/192/512, maskable et Apple, image de partage social).
 
 ## Vérification
 
@@ -51,7 +51,7 @@ npm test
 npm run build
 ```
 
-Les sprites raster des objets (`sprites/*.webp`) sont générés par IA : `python3 scripts/generate-sprites.py` (API d’images OpenAI) pour l’équipement et les soins, `python3 scripts/generate-sheet-sprites.py` (Meshy, planches découpées automatiquement) pour les armes, le couteau, les explosifs et les cartouches .44, que la modération d’OpenAI refuse. Pillow, NumPy et SciPy sont requis. Les images raster (`icons/`, `og-image.png`) se régénèrent depuis leurs sources vectorielles avec `node scripts/render-assets.mjs` (Playwright requis).
+Les sprites raster des objets (`sprites/*.webp`) sont générés par IA : `python3 scripts/generate-sprites.py` (API d’images OpenAI) pour l’équipement et les soins, `python3 scripts/generate-sheet-sprites.py` (Meshy, planches découpées automatiquement) pour les armes, le couteau, les explosifs et les cartouches .44, que la modération d’OpenAI refuse. Pillow, NumPy et SciPy sont requis. Les illustrations hors sprites sont aussi générées par IA : `python3 scripts/generate-art.py` produit l’original de l’icône (`assets/icon-source.webp`) et l’illustration de l’écran titre (`art/keyart.webp`). `node scripts/render-assets.mjs` (Playwright requis) en décline les icônes (`icons/`) et l’image de partage (`og-image.png`).
 
 Ces contrôles valident la syntaxe JavaScript, le noyau de placement, les rotations, limites, collisions, superpositions, le solveur, les 12 contrats, les trois modes, la sauvegarde V2 et le shell PWA. La release est ensuite contrôlée dans un vrai navigateur sur desktop et mobile, y compris hors ligne.
 
@@ -66,4 +66,4 @@ Les informations de provenance et les contrôles de reprise sont conservés dans
 
 ## Propriété intellectuelle
 
-Ce projet n’emploie aucun logo, nom d’objet, image, son, personnage, décor ou fichier issu de *Resident Evil* ou de Capcom. Le code, l’interface, le titre et les ressources vectorielles sont originaux. Le principe général d’un inventaire spatial à grille est réinterprété sous une identité indépendante.
+Ce projet n’emploie aucun logo, nom d’objet, image, son, personnage, décor ou fichier issu de *Resident Evil* ou de Capcom. Le code, l’interface, le titre et les illustrations (générées par IA pour ce projet) sont originaux. Le principe général d’un inventaire spatial à grille est réinterprété sous une identité indépendante.

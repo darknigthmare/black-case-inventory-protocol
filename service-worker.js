@@ -1,11 +1,12 @@
-const CACHE = "black-case-v7";
+const CACHE = "black-case-v8";
 const SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./game-core.js",
   "./game.js",
-  "./icon.svg",
+  "./art/keyart.webp",
+  "./icons/favicon-48.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",

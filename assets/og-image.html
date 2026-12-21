@@ -3,19 +3,14 @@
   * { box-sizing: border-box; margin: 0; }
   body { width: 1200px; height: 630px; overflow: hidden; color: #e9eee6;
     font-family: "SFMono-Regular", "Cascadia Mono", "Roboto Mono", ui-monospace, monospace;
-    background: radial-gradient(circle at 78% 45%, rgba(216,180,86,.14), transparent 55%), linear-gradient(160deg, #151b17, #0b0f0d 70%); }
+    background: linear-gradient(90deg, rgba(5,8,6,.96) 0, rgba(5,8,6,.78) 38%, rgba(5,8,6,0) 62%),
+      url("../art/keyart.webp") right center / auto 100% no-repeat, #080b09; }
   .frame { position: absolute; inset: 28px; border: 1px solid rgba(211,225,203,.32); }
   .copy { position: absolute; left: 80px; top: 150px; width: 520px; }
   .eyebrow { color: #d8b456; font-size: 18px; letter-spacing: .3em; font-weight: 700; }
-  h1 { font-size: 92px; letter-spacing: .08em; margin-top: 18px; line-height: 1; }
+  h1 { font-size: 92px; letter-spacing: .08em; margin-top: 18px; line-height: 1; text-shadow: 0 4px 24px #000; }
   .sub { font-size: 26px; letter-spacing: .4em; color: #9ea99e; margin-top: 14px; }
   .tag { margin-top: 44px; font-size: 21px; line-height: 1.6; color: #c6cec3; }
-  .case { position: absolute; right: 80px; top: 110px; display: grid; grid-template-columns: repeat(8, 56px); grid-template-rows: repeat(7, 56px);
-    border: 2px solid rgba(211,225,203,.32); background-color: #1b231e;
-    background-image: linear-gradient(rgba(211,225,203,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(211,225,203,.12) 1px, transparent 1px);
-    background-size: 56px 56px; box-shadow: 0 30px 90px rgba(0,0,0,.7); }
-  .item { display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; min-width: 0; min-height: 0; margin: 3px; border: 1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.28); }
-  .item img { width: 86%; height: 80%; min-width: 0; min-height: 0; object-fit: contain; filter: drop-shadow(0 3px 2px rgba(0,0,0,.65)); }
 </style></head><body>
 <div class="frame"></div>
 <div class="copy">
@@ -23,17 +18,5 @@
   <h1>BLACK CASE</h1>
   <div class="sub">INVENTORY PROTOCOL</div>
   <p class="tag">Chaque case compte. Pivotez, chargez, combinez et rangez votre équipement avant l’extraction.</p>
-</div>
-<div class="case">
-  <div class="item" style="grid-area:1/1/3/7"><img src="../sprites/shotgun.webp" alt=""></div>
-  <div class="item" style="grid-area:1/7/4/9"><img src="../sprites/sample.webp" alt=""></div>
-  <div class="item" style="grid-area:3/1/5/4"><img src="../sprites/pistol.webp" alt=""></div>
-  <div class="item" style="grid-area:3/4/4/6"><img src="../sprites/ammo.webp" alt=""></div>
-  <div class="item" style="grid-area:4/4/6/6"><img src="../sprites/grenade.webp" alt=""></div>
-  <div class="item" style="grid-area:4/6/6/7"><img src="../sprites/herb.webp" alt=""></div>
-  <div class="item" style="grid-area:4/7/6/8"><img src="../sprites/catalyst.webp" alt=""></div>
-  <div class="item" style="grid-area:5/1/7/4"><img src="../sprites/armor.webp" alt=""></div>
-  <div class="item" style="grid-area:6/4/8/6"><img src="../sprites/battery.webp" alt=""></div>
-  <div class="item" style="grid-area:6/6/7/8"><img src="../sprites/keycard.webp" alt=""></div>
 </div>
 </body></html>

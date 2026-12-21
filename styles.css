@@ -284,8 +284,9 @@ kbd { border: 1px solid var(--line-strong); background: rgba(255,255,255,.04); p
 }
 .overlay[hidden] { display: none !important; }
 .start-screen { background:
-  linear-gradient(90deg, rgba(4,7,5,.97), rgba(4,7,5,.7)),
+  linear-gradient(90deg, rgba(4,7,5,.97) 0, rgba(4,7,5,.82) 45%, rgba(4,7,5,.35)),
   radial-gradient(circle at 75% 45%, rgba(216,180,86,.13), transparent 36%),
+  url("art/keyart.webp") right center / cover no-repeat,
   #080b09;
 }
 .start-card { width: min(590px, 100%); padding: clamp(26px, 5vw, 56px); border: 1px solid var(--line-strong); background: rgba(17,23,19,.91); box-shadow: 0 30px 120px rgba(0,0,0,.8); position: relative; }
