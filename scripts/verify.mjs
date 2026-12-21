@@ -52,8 +52,8 @@ assert(game.includes("createRandomLevel(seedInput") && game.includes("CORE.solve
 assert(game.includes("validateActiveSnapshot"), "L’API de QA des sauvegardes est absente");
 assert(game.includes("solveSpecs"), "Le solveur de QA des contrats est absent");
 assert(game.includes('document.createElement("button")') && game.includes('aria-pressed'), "Les objets spatiaux doivent rester de vrais boutons accessibles");
-assert(contracts.length === 12, `12 contrats attendus, ${contracts.length} trouvés`);
-assert(new Set(contracts).size === 12, "Les identifiants de contrats doivent être uniques");
+assert(contracts.length === 13, `13 contrats attendus, ${contracts.length} trouvés`);
+assert(new Set(contracts).size === 13, "Les identifiants de contrats doivent être uniques");
 assert(game.includes('title: "Contrat aléatoire"'), "Le mode aléatoire est absent");
 assert(game.includes('title: "Bac à sable"'), "Le bac à sable est absent");
 
@@ -64,7 +64,7 @@ assert(Array.isArray(manifest.icons) && manifest.icons.some(icon => icon.purpose
 assert(manifest.icons.some(icon => icon.purpose === "maskable") && manifest.icons.some(icon => icon.sizes === "512x512"), "Icônes PWA raster 512 et maskable requises");
 await Promise.all(manifest.icons.map(icon => access(icon.src)));
 await access("icons/apple-touch-icon.png");
-for (const art of ["art/emblem.webp", "art/seal.webp", ...[...Array(12)].map((_, i) => `art/contracts/protocol-${String(i + 1).padStart(2, "0")}.webp`), "art/contracts/random.webp", "art/contracts/sandbox.webp", ...[...html.matchAll(/art\/(?:ui|manual)\/(\w+)\.webp/g)].map(match => match[0]), ...[...styles.matchAll(/art\/textures\/\w+\.webp/g)].map(match => match[0])]) {
+for (const art of ["art/emblem.webp", "art/seal.webp", ...[...Array(13)].map((_, i) => `art/contracts/protocol-${String(i + 1).padStart(2, "0")}.webp`), "art/contracts/random.webp", "art/contracts/sandbox.webp", ...[...html.matchAll(/art\/(?:ui|manual)\/(\w+)\.webp/g)].map(match => match[0]), ...[...styles.matchAll(/art\/textures\/\w+\.webp/g)].map(match => match[0])]) {
   await access(art);
   assert(serviceWorker.includes(`"./${art}"`), `${art} doit être précaché`);
 }
@@ -75,7 +75,7 @@ for (const sprite of rasterSprites) {
   assert(serviceWorker.includes(`"./sprites/${sprite}.webp"`), `sprites/${sprite}.webp doit être précaché`);
 }
 
-assert(serviceWorker.includes('const CACHE = "black-case-v15"'), "Version de cache PWA inattendue");
+assert(serviceWorker.includes('const CACHE = "black-case-v16"'), "Version de cache PWA inattendue");
 assert(serviceWorker.includes("self.skipWaiting()") && serviceWorker.includes("self.clients.claim()"), "Le cycle de mise à jour du service worker est incomplet");
 assert(serviceWorker.includes('request.mode === "navigate"'), "Le repli de navigation hors ligne est absent");
 for (const file of requiredFiles.filter(file => !["service-worker.js", "vercel.json"].includes(file))) {
@@ -88,4 +88,4 @@ assert(headers.includes("/service-worker.js") && headers.includes("must-revalida
 assert(headers.includes("/manifest.webmanifest") && headers.includes("application/manifest+json"), "Le manifeste doit recevoir son type MIME");
 assert(headers.includes("X-Frame-Options") && headers.includes("Permissions-Policy"), "Les en-têtes de sécurité attendus sont absents");
 
-console.log("VERIFY_OK: noyau, 12 contrats, 3 modes, sauvegarde V2 et shell PWA v15 validés.");
+console.log("VERIFY_OK: noyau, 13 contrats, 3 modes, sauvegarde V2 et shell PWA v16 validés.");

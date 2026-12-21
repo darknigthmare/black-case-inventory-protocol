@@ -360,9 +360,15 @@
     },
     {
       id: "protocol-12", number: 12, title: "Protocole noir", difficulty: "Maître", case: [12, 8], storage: [16, 10], health: 38, par: 390,
-      objective: "Dernier contrôle : opérateur rétabli, optique montée, coffre vide et 8 cases libres.",
+      objective: "Contrôle intégral : opérateur rétabli, optique montée, coffre vide et 8 cases libres.",
       conditions: { minHealth: 100, attachedScope: true, minFreeCells: 8 },
       items: [I("relic"), I("sample"), I("magnum", { loaded: 0 }), I("smg", { loaded: 0 }), I("shotgun", { loaded: 0 }), I("rifle", { loaded: 0 }), I("pistol", { loaded: 0 }), I("knife"), I("scope"), I("ammo9", { quantity: 30 }), I("ammo9", { quantity: 24 }), I("ammo9", { quantity: 18 }), I("shells", { quantity: 6 }), I("shells", { quantity: 6 }), I("rifleAmmo", { quantity: 10 }), I("rifleAmmo", { quantity: 10 }), I("magnumAmmo", { quantity: 6 }), I("greenHerb"), I("redHerb"), I("spray"), I("ration"), I("grenade"), I("flash")],
+    },
+    {
+      id: "protocol-13", number: 13, title: "Arsenal moderne", difficulty: "Élite", case: [11, 7], storage: [16, 10], health: 60, par: 360,
+      objective: "Équipez l’arsenal moderne : lunette ZF-4, viseur holographique et poignée montés, opérateur rétabli, 10 cases libres.",
+      conditions: { minHealth: 100, mounted: ["scope4", "holo", "foregrip"], minFreeCells: 10 },
+      items: [I("marksman", { loaded: 0 }), I("carbine", { loaded: 6 }), I("combatShotgun", { loaded: 2 }), I("pdw", { loaded: 10 }), I("pistol", { loaded: 4 }), I("scope4"), I("holo"), I("foregrip"), I("suppressor"), I("tubeExt"), I("laser"), I("ammo556", { quantity: 10 }), I("ammo556", { quantity: 14 }), I("ammo57", { quantity: 25 }), I("shells", { quantity: 6 }), I("ammo9", { quantity: 8 }), I("greenHerb"), I("redHerb"), I("spray"), I("ration"), I("grenade"), I("keycard")],
     },
   ];
 
@@ -452,7 +458,9 @@
       }
     }
 
-    const unlocked = Math.max(1, Math.min(CAMPAIGN.length, Math.trunc(Number(parsed.unlocked) || 1)));
+    // Une campagne déjà terminée débloque aussi les contrats ajoutés depuis.
+    const unlocked = parsed.campaignComplete === true ? CAMPAIGN.length
+      : Math.max(1, Math.min(CAMPAIGN.length, Math.trunc(Number(parsed.unlocked) || 1)));
     const current = Math.max(0, Math.min(CAMPAIGN.length - 1, Math.trunc(Number(parsed.current) || 0)));
     return {
       schemaVersion: SAVE_SCHEMA,
@@ -1307,13 +1315,12 @@
       sound("error");
       return;
     }
-    if (conditions.attachedScope) {
-      const scopedRifle = state.items.some(item => item.defId === "rifle" && item.attachments?.scope);
-      if (!scopedRifle) {
-        toast("La lunette OX-2 doit être montée sur la carabine.", "error");
-        sound("error");
-        return;
-      }
+    const missingMount = requiredMounts(conditions).find(id => !isMounted(id));
+    if (missingMount) {
+      const { target } = ITEM_DEFS[missingMount].attachment;
+      toast(`Montage requis : ${ITEM_DEFS[missingMount].name} sur ${ITEM_DEFS[target].name}.`, "error");
+      sound("error");
+      return;
     }
     if (conditions.minFreeCells) {
       const free = getFreeCells();
@@ -1352,7 +1359,7 @@
     dom.resultCard.style.setProperty("--art", `url("${contractArt(state.level)}")`);
     dom.resultTitle.textContent = rank === "S" ? "Chargement exemplaire" : rank === "A" ? "Chargement approuvé" : rank === "B" ? "Mission accomplie" : "Chargement acceptable";
     dom.resultSummary.textContent = progress.campaignComplete && state.levelIndex >= CAMPAIGN.length - 1
-      ? "Campagne terminée. Le Protocole noir est maîtrisé."
+      ? "Campagne terminée. L’arsenal moderne est opérationnel : tous les protocoles sont maîtrisés."
       : state.autoSortUsed ? "Contrat validé avec assistance de rangement." : "Tout le matériel a été sécurisé selon le protocole.";
     if (!progressionSaved) dom.resultSummary.textContent += " Progression non enregistrée sur cet appareil.";
     dom.resultScore.textContent = String(score).padStart(6, "0");
@@ -1523,15 +1530,25 @@
     return `<img src="sprites/${type}.webp" alt="" draggable="false" decoding="async" />`;
   }
 
+  // Accessoires à monter pour valider : `mounted` (liste d'identifiants) et l'ancien `attachedScope`.
+  function requiredMounts(conditions) {
+    return [...(conditions.attachedScope ? ["scope"] : []), ...(conditions.mounted || [])];
+  }
+
+  function isMounted(id) {
+    const { target, slot } = ITEM_DEFS[id].attachment;
+    return state.items.some(item => item.defId === target && item.attachments?.[slot]);
+  }
+
   function objectiveChecks() {
     if (!state) return [];
     const conditions = state.level.conditions || {};
     const storageCount = state.items.filter(item => item.container === "storage").length;
     const checks = [{ done: storageCount === 0, label: storageCount === 0 ? "Coffre vidé" : `Coffre : ${storageCount} objet${storageCount > 1 ? "s" : ""} restant${storageCount > 1 ? "s" : ""}` }];
     if (conditions.minHealth) checks.push({ done: state.health >= conditions.minHealth, label: `État opérateur : ${state.health} / ${conditions.minHealth} %` });
-    if (conditions.attachedScope) {
-      const done = state.items.some(item => item.defId === "rifle" && item.attachments?.scope);
-      checks.push({ done, label: done ? "Optique OX-2 montée" : "Monter l’optique OX-2" });
+    for (const id of requiredMounts(conditions)) {
+      const done = isMounted(id);
+      checks.push({ done, label: done ? `${ITEM_DEFS[id].short} en place` : `Monter ${ITEM_DEFS[id].short} sur ${ITEM_DEFS[ITEM_DEFS[id].attachment.target].short}` });
     }
     if (conditions.minFreeCells) {
       const free = getFreeCells();

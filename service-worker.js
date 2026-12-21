@@ -1,4 +1,4 @@
-const CACHE = "black-case-v15";
+const CACHE = "black-case-v16";
 const SHELL = [
   "./",
   "./index.html",
@@ -55,6 +55,7 @@ const SHELL = [
   "./art/contracts/protocol-10.webp",
   "./art/contracts/protocol-11.webp",
   "./art/contracts/protocol-12.webp",
+  "./art/contracts/protocol-13.webp",
   "./art/contracts/random.webp",
   "./art/contracts/sandbox.webp",
   "./sprites/ammo.webp",

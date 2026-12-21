@@ -29,7 +29,7 @@ Puis ouvrir `http://localhost:8080`.
 
 ## Contenu
 
-- 12 contrats de campagne progressifs.
+- 13 contrats de campagne progressifs, dont « Arsenal moderne » qui demande d’équiper les armes modernes (débloqué aussi pour une campagne déjà terminée).
 - Contrats aléatoires cohérents et reproductibles grâce à leur graine affichée.
 - Bac à sable.
 - Deux grilles : mallette et coffre de stockage.
@@ -53,7 +53,7 @@ npm run build
 
 Les sprites raster des objets (`sprites/*.webp`) sont générés par IA : `python3 scripts/generate-sprites.py` (API d’images OpenAI) pour l’équipement et les soins, `python3 scripts/generate-sheet-sprites.py` (Meshy, planches découpées automatiquement) pour les armes (dont les armes modernes S-8, SP-12, AR-4 et Merlin et leurs variantes équipées), leurs accessoires, le couteau, les explosifs et les munitions, que la modération d’OpenAI refuse. Pillow, NumPy et SciPy sont requis. Les illustrations hors sprites sont aussi générées par IA : `python3 scripts/generate-art.py` produit l’original de l’icône (`assets/icon-source.webp`), l’illustration de l’écran titre (`art/keyart.webp`), l’emblème et le sceau de rang (`art/emblem.webp`, `art/seal.webp`), une illustration par contrat (`art/contracts/`), les pictogrammes d’interface (`art/ui/`, une planche découpée, teintés en CSS), ceux du manuel d’aide (`art/manual/`, même principe) et les textures de fond (`art/textures/` : grain, mousse, acier, coque, béton). `node scripts/render-assets.mjs` (Playwright requis) en décline les icônes (`icons/`) et l’image de partage (`og-image.png`).
 
-Ces contrôles valident la syntaxe JavaScript, le noyau de placement, les rotations, limites, collisions, superpositions, le solveur, les 12 contrats, les trois modes, la sauvegarde V2 et le shell PWA. La release est ensuite contrôlée dans un vrai navigateur sur desktop et mobile, y compris hors ligne.
+Ces contrôles valident la syntaxe JavaScript, le noyau de placement, les rotations, limites, collisions, superpositions, le solveur, les 13 contrats, les trois modes, la sauvegarde V2 et le shell PWA. La release est ensuite contrôlée dans un vrai navigateur sur desktop et mobile, y compris hors ligne.
 
 ## Publication
 

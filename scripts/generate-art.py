@@ -59,6 +59,7 @@ CONTRACTS = {
     "protocol-10": "a cold laboratory with frosted cryogenic storage tanks emitting teal light and drifting cold vapor",
     "protocol-11": "a red emergency-lit industrial zone with warning beacons, hazard barriers and smoke, extraction helipad in the distance",
     "protocol-12": "a pitch-black underground command bunker with a single gold lamp over a black hard-shell case on a metal table",
+    "protocol-13": "a modern high-tech outfitting bay with open black hard cases with precision-cut grey foam inserts on a steel bench, wall lockers with rail-mount accessory pouches, cold white LED strips and one gold work lamp",
     "random": "a dark warehouse aisle with many identical unmarked crates and a single swinging gold lamp, sense of chance",
     "sandbox": "a calm spacious workshop with a large open empty foam-grid case on a workbench, neat tool wall, warm light",
 }
