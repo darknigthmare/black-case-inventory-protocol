@@ -34,7 +34,7 @@ Puis ouvrir `http://localhost:8080`.
 - Bac à sable.
 - Deux grilles : mallette et coffre de stockage.
 - Rotation à 90°, limites, collisions et superpositions contrôlées par un noyau déterministe testé.
-- Chargement des armes, consommation de soins, combinaison de plantes et montage d’accessoires.
+- Chargement des armes, consommation de soins, combinaison de plantes et montage d’accessoires (lunette OX-2 sur la carabine ; antenne, cartouche cryogénique, sangles et cellule d’extension sur l’équipement, disponibles dans le bac à sable).
 - Annulation complète, réinitialisation confirmée, rangement automatique borné, score versionné et rang.
 - Sauvegarde locale exacte de la partie active : positions, rotation, santé, temps, compteurs, sélection et historique d’annulation.
 - Progression de campagne non régressive, records par contrat et état de campagne terminée.

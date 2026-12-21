@@ -42,6 +42,10 @@ SPRITES = {
     "relic": (S, "a sealed hexagonal sci-fi containment module, dark metal with violet glowing seams and clamps"),
     "sample": (P, "a cryogenic sample canister, reinforced glass cylinder with metal caps, frosted interior glowing teal, upright vertical composition"),
     "radio": (S, "a rugged military handheld tactical radio with antenna, dials and speaker grille, olive"),
+    "antenna": (P, "a telescopic long-range radio relay antenna with a threaded base connector and coiled cable, upright vertical composition"),
+    "coolant": (S, "a small pressurized cryogenic coolant cartridge, frosted steel cylinder with a teal glowing gauge window and valve"),
+    "straps": (L, "a pair of folded olive nylon carrying straps with black buckles and metal clips, horizontal composition"),
+    "powerCell": (S, "a compact rugged spare power cell module, teal-grey casing with connector pins and a small charge indicator"),
     "toolkit": (L, "a closed rugged rust-orange metal technician toolbox with handle and latches"),
 }
 

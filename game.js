@@ -164,6 +164,26 @@
       description: "Optique grossissante compatible avec la carabine L-7. Le montage libère son espace de rangement.",
       attachment: { target: "rifle", slot: "scope" },
     },
+    antenna: {
+      name: "Antenne relais AR-3", short: "ANTENNE", category: "attachment", color: "#8fa07a", w: 1, h: 3, icon: "antenna",
+      description: "Antenne télescopique longue portée pour la radio tactique. Le montage libère son espace de rangement.",
+      attachment: { target: "radio", slot: "antenna" },
+    },
+    coolant: {
+      name: "Cartouche cryogénique", short: "CRYO", category: "attachment", color: "#7ec2b8", w: 1, h: 2, icon: "coolant",
+      description: "Recharge de refroidissement pour l’échantillon cryogénique. Le montage libère son espace de rangement.",
+      attachment: { target: "sample", slot: "coolant" },
+    },
+    straps: {
+      name: "Sangles de portage", short: "SANGLES", category: "attachment", color: "#8d9468", w: 3, h: 1, icon: "straps",
+      description: "Sangles à boucles pour solidariser les plaques composites. Le montage libère son espace de rangement.",
+      attachment: { target: "armor", slot: "straps" },
+    },
+    powerCell: {
+      name: "Cellule d’extension", short: "CELLULE", category: "attachment", color: "#7da4a0", w: 2, h: 2, icon: "powerCell",
+      description: "Module d’énergie qui se verrouille sur le bloc d’alimentation. Le montage libère son espace de rangement.",
+      attachment: { target: "battery", slot: "cell" },
+    },
     armor: {
       name: "Plaques composites", short: "PLAQUES", category: "equipment", color: "#88919a", w: 3, h: 2, icon: "armor",
       description: "Jeu de plaques balistiques de remplacement pour une mission prolongée.",
@@ -193,6 +213,19 @@
       description: "Outils compacts pour les réparations et ouvertures d’urgence.",
     },
   };
+  // Accessoires montables : identifiant, cible et emplacement.
+  const ATTACHMENTS = Object.entries(ITEM_DEFS)
+    .filter(([, def]) => def.attachment)
+    .map(([id, def]) => ({ id, ...def.attachment }));
+
+  function validAttachments(defId, source) {
+    const attachments = {};
+    for (const { target, slot } of ATTACHMENTS) {
+      if (target === defId && source?.[slot] === true) attachments[slot] = true;
+    }
+    return attachments;
+  }
+
 
   const I = (defId, options = {}) => ({ defId, ...options });
 
@@ -396,10 +429,9 @@
       rot: source.rot === 1 ? 1 : 0,
       quantity: def.ammo ? boundedInteger(source.quantity, 0, 9999, def.ammo.defaultQuantity) : null,
       loaded: def.weapon ? boundedInteger(source.loaded, 0, def.weapon.capacity, 0) : null,
-      attachments: {},
+      attachments: validAttachments(source.defId, source.attachments),
     };
     if (!Number.isInteger(item.x) || !Number.isInteger(item.y)) return null;
-    if (def.weapon && source.attachments?.scope === true && source.defId === "rifle") item.attachments.scope = true;
     return item;
   }
 
@@ -411,7 +443,7 @@
         defId: spec.defId,
         loaded: def.weapon ? boundedInteger(spec.loaded, 0, def.weapon.capacity, Math.min(3, def.weapon.capacity)) : null,
         quantity: def.ammo ? boundedInteger(spec.quantity, 0, 9999, def.ammo.defaultQuantity) : null,
-        attachments: def.weapon && spec.attachments?.scope === true && spec.defId === "rifle" ? { scope: true } : {},
+        attachments: validAttachments(spec.defId, spec.attachments),
       };
     });
   }
@@ -546,11 +578,13 @@
     }));
     if ([...ammoTypes].some(type => !ammoStateIsReachable(initial, items, type))) return false;
 
-    const initialAttached = initial.filter(item => item.defId === "rifle" && item.attachments?.scope).length;
-    const currentAttached = items.filter(item => item.defId === "rifle" && item.attachments?.scope).length;
-    const initialScopes = (initialCounts.get("scope") || 0) + initialAttached;
-    const currentScopes = (currentCounts.get("scope") || 0) + currentAttached;
-    if (currentScopes !== initialScopes || currentAttached < initialAttached) return false;
+    for (const { id, target, slot } of ATTACHMENTS) {
+      const initialAttached = initial.filter(item => item.defId === target && item.attachments?.[slot]).length;
+      const currentAttached = items.filter(item => item.defId === target && item.attachments?.[slot]).length;
+      const initialTotal = (initialCounts.get(id) || 0) + initialAttached;
+      const currentTotal = (currentCounts.get(id) || 0) + currentAttached;
+      if (currentTotal !== initialTotal || currentAttached < initialAttached) return false;
+    }
 
     return healingStateIsReachable(initial, level.health ?? 100, items, health);
   }
@@ -1092,7 +1126,7 @@
       state.actions++;
       removeItem(item.uid, target.uid);
       restoreFocusUid = target.uid;
-      toast(`${def.name} montée sur ${getDef(target).name}.`, "success");
+      toast(`Montage effectué : ${def.name} sur ${getDef(target).name}.`, "success");
       sound("combine");
     }
 
@@ -1388,13 +1422,19 @@
     const rotation = item.rot ? 90 : 0;
     const quantity = def.ammo ? `<span class="item-quantity">${item.quantity}</span>` : "";
     const ammo = def.weapon ? `<span class="item-ammo">${item.loaded}/${def.weapon.capacity}${item.attachments?.scope ? " · OX" : ""}</span>` : "";
+    const mods = mountedAttachments(item).filter(id => id !== "scope");
+    const modsHtml = mods.length ? `<span class="item-mods">${mods.map(id => iconHtml(ITEM_DEFS[id].icon)).join("")}</span>` : "";
     return `<div class="item-shell">
       <div class="item-art${rotation ? " is-rotated" : ""}">${iconHtml(spriteFor(item))}</div>
-      <span class="item-label">${def.short}</span>${quantity}${ammo}
+      <span class="item-label">${def.short}</span>${quantity}${ammo}${modsHtml}
     </div>`;
   }
 
   // Sprites raster générés : scripts/generate-sprites.py et scripts/generate-sheet-sprites.py.
+  function mountedAttachments(item) {
+    return ATTACHMENTS.filter(({ target, slot }) => target === item.defId && item.attachments?.[slot]).map(({ id }) => id);
+  }
+
   function spriteFor(item) {
     const icon = getDef(item).icon;
     return icon === "rifle" && item.attachments?.scope ? "rifleScoped" : icon;
@@ -1492,6 +1532,8 @@
       dom.inspectorState.textContent = `Soin +${def.healing.amount} %`;
     } else if (def.combine) {
       dom.inspectorState.textContent = "Combinable";
+    } else if (mountedAttachments(item).length) {
+      dom.inspectorState.textContent = `Équipé : ${mountedAttachments(item).map(id => ITEM_DEFS[id].short).join(", ")}`;
     } else {
       dom.inspectorState.textContent = "Intact";
     }
@@ -1977,6 +2019,7 @@
         I("pistol", { loaded: 2 }), I("magnum", { loaded: 1 }), I("shotgun", { loaded: 0 }), I("rifle", { loaded: 3 }), I("smg", { loaded: 12 }), I("knife"),
         I("ammo9", { quantity: 30 }), I("ammo9", { quantity: 18 }), I("shells", { quantity: 6 }), I("shells", { quantity: 5 }), I("rifleAmmo", { quantity: 10 }), I("magnumAmmo", { quantity: 6 }),
         I("greenHerb"), I("redHerb"), I("spray"), I("ration"), I("grenade"), I("flash"), I("mine"), I("scope"), I("armor"), I("battery"), I("radio"), I("toolkit"), I("keycard"), I("relic"), I("sample"),
+        I("antenna"), I("coolant"), I("straps"), I("powerCell"),
       ],
     };
   }
