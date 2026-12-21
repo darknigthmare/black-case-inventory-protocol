@@ -1389,12 +1389,17 @@
     const quantity = def.ammo ? `<span class="item-quantity">${item.quantity}</span>` : "";
     const ammo = def.weapon ? `<span class="item-ammo">${item.loaded}/${def.weapon.capacity}${item.attachments?.scope ? " · OX" : ""}</span>` : "";
     return `<div class="item-shell">
-      <div class="item-art${rotation ? " is-rotated" : ""}">${iconHtml(def.icon)}</div>
+      <div class="item-art${rotation ? " is-rotated" : ""}">${iconHtml(spriteFor(item))}</div>
       <span class="item-label">${def.short}</span>${quantity}${ammo}
     </div>`;
   }
 
   // Sprites raster générés : scripts/generate-sprites.py et scripts/generate-sheet-sprites.py.
+  function spriteFor(item) {
+    const icon = getDef(item).icon;
+    return icon === "rifle" && item.attachments?.scope ? "rifleScoped" : icon;
+  }
+
   function iconHtml(type) {
     return `<img src="sprites/${type}.webp" alt="" draggable="false" decoding="async" />`;
   }
@@ -1471,7 +1476,7 @@
     const ordered = state.items.filter(entry => entry.container === item.container);
     const index = ordered.findIndex(entry => entry.uid === item.uid) + 1;
     dom.selectionIndex.textContent = `${String(index).padStart(2, "0")} / ${String(ordered.length).padStart(2, "0")}`;
-    dom.inspectorArt.innerHTML = iconHtml(def.icon);
+    dom.inspectorArt.innerHTML = iconHtml(spriteFor(item));
     dom.inspectorArt.style.color = def.color;
     dom.inspectorCategory.textContent = CATEGORY_LABELS[def.category] || "OBJET";
     dom.inspectorName.textContent = def.name;

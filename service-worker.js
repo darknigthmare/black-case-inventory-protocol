@@ -1,4 +1,4 @@
-const CACHE = "black-case-v8";
+const CACHE = "black-case-v9";
 const SHELL = [
   "./",
   "./index.html",
@@ -31,6 +31,7 @@ const SHELL = [
   "./sprites/ration.webp",
   "./sprites/relic.webp",
   "./sprites/rifle.webp",
+  "./sprites/rifleScoped.webp",
   "./sprites/sample.webp",
   "./sprites/scope.webp",
   "./sprites/shells.webp",

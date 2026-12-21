@@ -64,6 +64,17 @@ def cut(image, count):
         alpha = (nd.gaussian_filter((fg & (comps == cid)).astype(float), 0.7) * 255).clip(0, 255)
         yield Image.fromarray(np.dstack([im, alpha]).astype(np.uint8)[ys, xs], "RGBA")
 
+# La carabine de la planche A est dessinée avec sa lunette : elle sert de visuel « lunette OX-2 montée »
+# (rifleScoped) et la carabine nue (rifle) s'obtient en effaçant la lunette au-dessus du boîtier.
+# Zone (y max, x min, x max) en pixels de la planche découpée : à réajuster après une régénération.
+RIFLE_SCOPE_ERASE = (58, 250, 560)
+
+def save(icon, sprite):
+    sprite = sprite.crop(sprite.getchannel("A").point(lambda a: 255 if a > 24 else 0).getbbox())
+    sprite.thumbnail((512, 512), Image.LANCZOS)
+    sprite.save(f"sprites/{icon}.webp", "WEBP", quality=86, method=6)
+    print(f"{icon}: {sprite.size}")
+
 if __name__ == "__main__":
     for key in sys.argv[1:] or SHEETS:
         aspect, prompt, icons = SHEETS[key]
@@ -71,7 +82,10 @@ if __name__ == "__main__":
         if len(sprites) != len(icons):
             raise SystemExit(f"Planche {key} : {len(sprites)} objets détectés, {len(icons)} attendus")
         for icon, sprite in zip(icons, sprites):
-            sprite = sprite.crop(sprite.getchannel("A").point(lambda a: 255 if a > 24 else 0).getbbox())
-            sprite.thumbnail((512, 512), Image.LANCZOS)
-            sprite.save(f"sprites/{icon}.webp", "WEBP", quality=86, method=6)
-            print(f"{icon}: {sprite.size}")
+            if icon == "rifle":
+                save("rifleScoped", sprite)
+                pixels = np.array(sprite)
+                y, x0, x1 = RIFLE_SCOPE_ERASE
+                pixels[:y, x0:x1, 3] = 0
+                sprite = Image.fromarray(pixels, "RGBA")
+            save(icon, sprite)
