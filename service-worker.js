@@ -1,4 +1,4 @@
-const CACHE = "black-case-v6";
+const CACHE = "black-case-v7";
 const SHELL = [
   "./",
   "./index.html",
@@ -16,15 +16,25 @@ const SHELL = [
   "./sprites/armor.webp",
   "./sprites/battery.webp",
   "./sprites/catalyst.webp",
+  "./sprites/flash.webp",
+  "./sprites/grenade.webp",
   "./sprites/herb.webp",
   "./sprites/keycard.webp",
+  "./sprites/knife.webp",
+  "./sprites/magnum.webp",
+  "./sprites/magnumAmmo.webp",
+  "./sprites/mine.webp",
   "./sprites/mixedHerb.webp",
+  "./sprites/pistol.webp",
   "./sprites/radio.webp",
   "./sprites/ration.webp",
   "./sprites/relic.webp",
+  "./sprites/rifle.webp",
   "./sprites/sample.webp",
   "./sprites/scope.webp",
   "./sprites/shells.webp",
+  "./sprites/shotgun.webp",
+  "./sprites/smg.webp",
   "./sprites/spray.webp",
   "./sprites/toolkit.webp",
 ];

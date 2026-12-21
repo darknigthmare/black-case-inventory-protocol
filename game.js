@@ -1394,45 +1394,9 @@
     </div>`;
   }
 
-  // Sprites raster générés (scripts/generate-sprites.py) ; les autres icônes gardent leur dessin vectoriel.
-  const RASTER_SPRITES = new Set(["ammo", "ammoLong", "shells", "herb", "catalyst", "mixedHerb", "spray", "ration", "scope", "armor", "battery", "keycard", "relic", "sample", "radio", "toolkit"]);
-
+  // Sprites raster générés : scripts/generate-sprites.py et scripts/generate-sheet-sprites.py.
   function iconHtml(type) {
-    return RASTER_SPRITES.has(type) ? `<img src="sprites/${type}.webp" alt="" draggable="false" decoding="async" />` : iconSvg(type);
-  }
-
-  function iconSvg(type) {
-    const common = `viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"`;
-    const stroke = `fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"`;
-    switch (type) {
-      case "pistol": return `<svg ${common}><g ${stroke}><path d="M18 24h62l13 9-22 7H49l-7 22H27l4-24H18z"/><path d="M77 25v9M34 38h18"/></g></svg>`;
-      case "magnum": return `<svg ${common}><g ${stroke}><path d="M13 26h70l20 9-29 6H48L39 62H23l7-23H13z"/><circle cx="58" cy="36" r="8"/><path d="M83 28v10"/></g></svg>`;
-      case "shotgun": return `<svg ${common}><g ${stroke}><path d="M8 31h74l27 7-27 7H8l9-7z"/><path d="M34 45l-8 14H14l5-16M73 30l10-13h16l-7 16"/></g></svg>`;
-      case "rifle": return `<svg ${common}><g ${stroke}><path d="M5 31h82l27 7-27 7H5l11-7z"/><path d="M44 45l-8 15H22l7-15M78 31l8-13h17l-6 15"/><rect x="55" y="21" width="27" height="8" rx="3"/></g></svg>`;
-      case "smg": return `<svg ${common}><g ${stroke}><path d="M16 24h70l18 12-25 8H44L31 61H18l8-21H16z"/><path d="M51 44v17h14l-3-17M75 24v-9h15v10"/></g></svg>`;
-      case "knife": return `<svg ${common}><g ${stroke}><path d="M8 38l76-15 24 10-26 12z"/><path d="M12 38l-2 12h28l8-10"/></g></svg>`;
-      case "ammo": return `<svg ${common}><g ${stroke}><rect x="16" y="17" width="88" height="40" rx="3"/><path d="M30 45V29m15 16V25m15 20V29m15 16V25m15 20V29"/></g></svg>`;
-      case "ammoLong": return `<svg ${common}><g ${stroke}><rect x="12" y="18" width="96" height="39" rx="3"/><path d="M27 48l4-22h7l4 22m13 0l4-22h7l4 22m13 0l4-22h7l4 22"/></g></svg>`;
-      case "shells": return `<svg ${common}><g ${stroke}><rect x="15" y="18" width="90" height="38" rx="3"/><path d="M30 46V26h11v20zm24 0V26h11v20zm24 0V26h11v20"/></g></svg>`;
-      case "magnumAmmo": return `<svg ${common}><g ${stroke}><rect x="15" y="19" width="90" height="37" rx="3"/><circle cx="35" cy="37" r="9"/><circle cx="60" cy="37" r="9"/><circle cx="85" cy="37" r="9"/></g></svg>`;
-      case "herb": return `<svg ${common}><g ${stroke}><path d="M60 62V30M58 41C39 39 31 28 28 13c18 1 29 10 30 28zm4 2c18-2 28-12 30-28-17 1-28 11-30 28zM58 53C44 52 37 44 35 33c13 1 21 7 23 20z"/></g></svg>`;
-      case "catalyst": return `<svg ${common}><g ${stroke}><path d="M60 64V36M60 46c-9-1-15-6-17-14 9 0 15 5 17 14z"/><circle cx="60" cy="25" r="8"/><circle cx="47" cy="15" r="6"/><circle cx="73" cy="15" r="6"/></g></svg>`;
-      case "mixedHerb": return `<svg ${common}><g ${stroke}><path d="M60 62V30M58 41C39 39 31 28 28 13c18 1 29 10 30 28zm4 2c18-2 28-12 30-28-17 1-28 11-30 28z"/><circle cx="60" cy="38" r="25" stroke-dasharray="7 7"/></g></svg>`;
-      case "spray": return `<svg ${common}><g ${stroke}><path d="M43 16h34v45H43zM49 9h22v7H49zM77 24h13"/><path d="M55 34h10m-5-5v10"/></g></svg>`;
-      case "ration": return `<svg ${common}><g ${stroke}><path d="M24 21h72l8 15-8 16H24L16 36z"/><path d="M41 28h38M41 36h31M41 44h25"/></g></svg>`;
-      case "grenade": return `<svg ${common}><g ${stroke}><path d="M43 25h34l8 12-5 24H40l-5-24z"/><path d="M50 25v-9h22v9M72 17l12-7 8 8-12 7"/><path d="M46 38h28M45 49h30"/></g></svg>`;
-      case "flash": return `<svg ${common}><g ${stroke}><rect x="37" y="17" width="46" height="45" rx="5"/><path d="M48 17V9h24v8M46 30h28M46 41h28M46 52h28"/></g></svg>`;
-      case "mine": return `<svg ${common}><g ${stroke}><path d="M14 47l12-27h68l12 27z"/><path d="M27 33h66M45 20v27M75 20v27"/><circle cx="60" cy="34" r="7"/></g></svg>`;
-      case "scope": return `<svg ${common}><g ${stroke}><path d="M12 37h96M29 27h62l8 10-8 10H29l-8-10z"/><path d="M40 27v20M80 27v20"/></g></svg>`;
-      case "armor": return `<svg ${common}><g ${stroke}><path d="M28 14l32 10 32-10 10 17-16 31H34L18 31z"/><path d="M60 24v38M29 36h62"/></g></svg>`;
-      case "battery": return `<svg ${common}><g ${stroke}><rect x="24" y="17" width="72" height="43" rx="4"/><path d="M42 17V10h14v7m9 0V10h14v7M41 38h15m-8-7v14M68 38h14"/></g></svg>`;
-      case "keycard": return `<svg ${common}><g ${stroke}><rect x="12" y="16" width="96" height="44" rx="5"/><circle cx="36" cy="38" r="10"/><path d="M55 28h38M55 38h28M55 48h34"/></g></svg>`;
-      case "relic": return `<svg ${common}><g ${stroke}><path d="M60 8l35 20v28L60 67 25 56V28z"/><path d="M60 8v59M25 28l35 19 35-19M39 20l42 23"/></g></svg>`;
-      case "sample": return `<svg ${common}><g ${stroke}><path d="M43 10h34v11l-5 5v33H48V26l-5-5z"/><path d="M49 39h22M52 49h16"/><circle cx="60" cy="33" r="4"/></g></svg>`;
-      case "radio": return `<svg ${common}><g ${stroke}><rect x="31" y="19" width="58" height="43" rx="4"/><path d="M43 19V7M42 32h36M43 43h18M75 44v7"/><circle cx="75" cy="52" r="5"/></g></svg>`;
-      case "toolkit": return `<svg ${common}><g ${stroke}><rect x="16" y="24" width="88" height="38" rx="4"/><path d="M42 24v-9h36v9M16 39h88M53 35h14v9H53z"/></g></svg>`;
-      default: return `<svg ${common}><rect x="18" y="14" width="84" height="46" rx="6" ${stroke}/></svg>`;
-    }
+    return `<img src="sprites/${type}.webp" alt="" draggable="false" decoding="async" />`;
   }
 
   function objectiveChecks() {
