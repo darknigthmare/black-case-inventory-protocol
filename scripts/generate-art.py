@@ -5,6 +5,7 @@
 - art/keyart.webp : illustration de l'écran titre et de l'image de partage
 - art/emblem.webp, art/seal.webp : emblème du jeu et sceau de rang (fond transparent)
 - art/contracts/<id>.webp : illustration de chaque contrat
+- art/textures/<nom>.webp : grain d'écran, mousse de mallette, acier du coffre, coque et sol des cadres
 - art/ui/<nom>.webp : pictogrammes d'interface, générés en une planche 4 × 4 puis découpés
 Usage : python3 scripts/generate-art.py [nom ...]   Sans argument : les images absentes.
 Nécessite curl, Pillow, NumPy et SciPy.
@@ -73,6 +74,28 @@ ART["ui"] = ("1024x1024", None, 90, None, True,
              "arrow turning back left (undo). Row 4: a 3 by 3 grid of small squares (auto arrange); a circular counter-clockwise "
              "arrow with a dot center (reset); a check mark; a diagonal cross (close).")
 
+TEXTURE = ("Seamless tileable flat texture, viewed straight on from above, evenly lit with no vignette, no perspective, "
+           "no objects, no text, no logos, fills the entire frame edge to edge. Material: ")
+TEXTURES = {
+    "grain": "fine monochrome analog film grain noise on mid grey, uniform random grain, very subtle",
+    "foam": "black protective egg-crate convex foam lining of a hard case, small regular rounded bumps, dark charcoal, slightly dusty",
+    "steel": "dark worn gunmetal steel plate with faint brushed lines, tiny scratches and subtle green-grey patina",
+    "shell": "matte black textured polymer hard-case shell surface with fine pebbled grain and faint scuffs",
+    "concrete": "dark stained concrete floor with fine cracks and faint oily patches, very dark green-grey",
+}
+for tex, material in TEXTURES.items():
+    ART[tex] = ("1024x1024", f"art/textures/{tex}.webp", 72, 512 if tex == "grain" else 768, False, TEXTURE + material + ".")
+
+def mirror_tile(img):
+    """Rend une texture aléatoire raccordable : 2 × 2 copies en miroir (aucune couture au bord)."""
+    w, h = img.size
+    tile = Image.new(img.mode, (w * 2, h * 2))
+    tile.paste(img, (0, 0))
+    tile.paste(img.transpose(Image.FLIP_LEFT_RIGHT), (w, 0))
+    tile.paste(img.transpose(Image.FLIP_TOP_BOTTOM), (0, h))
+    tile.paste(img.transpose(Image.ROTATE_180), (w, h))
+    return tile.resize((w, h), Image.LANCZOS)
+
 def cut_ui(sheet, quality):
     """Découpe la planche en 16 pictogrammes carrés de 96 px (utilisés comme masques CSS)."""
     os.makedirs("art/ui", exist_ok=True)
@@ -114,6 +137,8 @@ def generate(name):
         img = img.crop(img.getchannel("A").point(lambda a: 255 if a > 24 else 0).getbbox())
     if width:
         img.thumbnail((width, width), Image.LANCZOS)
+    if name == "grain":  # seul le grain est répété : le miroir ne s'y voit pas
+        img = mirror_tile(img).convert("L")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     img.save(out, "WEBP", quality=quality, method=6)
     return f"{name}: {out} {img.size}"

@@ -1,4 +1,4 @@
-const CACHE = "black-case-v12";
+const CACHE = "black-case-v13";
 const SHELL = [
   "./",
   "./index.html",
@@ -11,6 +11,11 @@ const SHELL = [
   "./icons/icon-maskable-512.png",
   "./icons/apple-touch-icon.png",
   "./manifest.webmanifest",
+  "./art/textures/concrete.webp",
+  "./art/textures/foam.webp",
+  "./art/textures/grain.webp",
+  "./art/textures/shell.webp",
+  "./art/textures/steel.webp",
   "./art/ui/attach.webp",
   "./art/ui/autosort.webp",
   "./art/ui/close.webp",
