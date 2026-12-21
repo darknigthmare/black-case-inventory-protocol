@@ -51,7 +51,7 @@ npm test
 npm run build
 ```
 
-Les images raster (`icons/`, `og-image.png`) se régénèrent depuis leurs sources vectorielles avec `node scripts/render-assets.mjs` (Playwright requis).
+Les sprites raster des objets (`sprites/*.webp`) sont générés par `python3 scripts/generate-sprites.py` (API d’images OpenAI, Pillow requis) ; les armes, explosifs et le couteau restent en dessin vectoriel, la génération d’images refusant ces sujets. Les images raster (`icons/`, `og-image.png`) se régénèrent depuis leurs sources vectorielles avec `node scripts/render-assets.mjs` (Playwright requis).
 
 Ces contrôles valident la syntaxe JavaScript, le noyau de placement, les rotations, limites, collisions, superpositions, le solveur, les 12 contrats, les trois modes, la sauvegarde V2 et le shell PWA. La release est ensuite contrôlée dans un vrai navigateur sur desktop et mobile, y compris hors ligne.
 

@@ -1389,9 +1389,16 @@
     const quantity = def.ammo ? `<span class="item-quantity">${item.quantity}</span>` : "";
     const ammo = def.weapon ? `<span class="item-ammo">${item.loaded}/${def.weapon.capacity}${item.attachments?.scope ? " · OX" : ""}</span>` : "";
     return `<div class="item-shell">
-      <div class="item-art" style="transform:rotate(${rotation}deg)">${iconSvg(def.icon)}</div>
+      <div class="item-art${rotation ? " is-rotated" : ""}">${iconHtml(def.icon)}</div>
       <span class="item-label">${def.short}</span>${quantity}${ammo}
     </div>`;
+  }
+
+  // Sprites raster générés (scripts/generate-sprites.py) ; les autres icônes gardent leur dessin vectoriel.
+  const RASTER_SPRITES = new Set(["ammo", "ammoLong", "shells", "herb", "catalyst", "mixedHerb", "spray", "ration", "scope", "armor", "battery", "keycard", "relic", "sample", "radio", "toolkit"]);
+
+  function iconHtml(type) {
+    return RASTER_SPRITES.has(type) ? `<img src="sprites/${type}.webp" alt="" draggable="false" decoding="async" />` : iconSvg(type);
   }
 
   function iconSvg(type) {
@@ -1500,7 +1507,7 @@
     const ordered = state.items.filter(entry => entry.container === item.container);
     const index = ordered.findIndex(entry => entry.uid === item.uid) + 1;
     dom.selectionIndex.textContent = `${String(index).padStart(2, "0")} / ${String(ordered.length).padStart(2, "0")}`;
-    dom.inspectorArt.innerHTML = iconSvg(def.icon);
+    dom.inspectorArt.innerHTML = iconHtml(def.icon);
     dom.inspectorArt.style.color = def.color;
     dom.inspectorCategory.textContent = CATEGORY_LABELS[def.category] || "OBJET";
     dom.inspectorName.textContent = def.name;

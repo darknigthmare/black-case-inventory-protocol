@@ -1,4 +1,4 @@
-const CACHE = "black-case-v5";
+const CACHE = "black-case-v6";
 const SHELL = [
   "./",
   "./index.html",
@@ -11,6 +11,22 @@ const SHELL = [
   "./icons/icon-maskable-512.png",
   "./icons/apple-touch-icon.png",
   "./manifest.webmanifest",
+  "./sprites/ammo.webp",
+  "./sprites/ammoLong.webp",
+  "./sprites/armor.webp",
+  "./sprites/battery.webp",
+  "./sprites/catalyst.webp",
+  "./sprites/herb.webp",
+  "./sprites/keycard.webp",
+  "./sprites/mixedHerb.webp",
+  "./sprites/radio.webp",
+  "./sprites/ration.webp",
+  "./sprites/relic.webp",
+  "./sprites/sample.webp",
+  "./sprites/scope.webp",
+  "./sprites/shells.webp",
+  "./sprites/spray.webp",
+  "./sprites/toolkit.webp",
 ];
 
 self.addEventListener("install", event => {
