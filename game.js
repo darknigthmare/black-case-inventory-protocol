@@ -1021,21 +1021,21 @@
 
     if (def.ammo) {
       const weapon = findCompatibleWeapon(item);
-      return weapon ? { type: "load", label: `Charger ${getDef(weapon).short}`, icon: "＋" } : null;
+      return weapon ? { type: "load", label: `Charger ${getDef(weapon).short}`, icon: "load" } : null;
     }
 
     if (def.combine) {
       const partner = state.items.find(other => other.uid !== item.uid && other.defId === def.combine.with);
-      if (partner) return { type: "combine", label: "Combiner les plantes", icon: "✚", partnerUid: partner.uid };
+      if (partner) return { type: "combine", label: "Combiner les plantes", icon: "heal", partnerUid: partner.uid };
     }
 
     if (def.healing && state.health < 100) {
-      return { type: "heal", label: `Utiliser (+${Math.min(def.healing.amount, 100 - state.health)} %)`, icon: "✚" };
+      return { type: "heal", label: `Utiliser (+${Math.min(def.healing.amount, 100 - state.health)} %)`, icon: "heal" };
     }
 
     if (def.attachment) {
       const target = state.items.find(other => other.defId === def.attachment.target && !other.attachments?.[def.attachment.slot]);
-      if (target) return { type: "attach", label: `Monter sur ${getDef(target).short}`, icon: "⌁", targetUid: target.uid };
+      if (target) return { type: "attach", label: `Monter sur ${getDef(target).short}`, icon: "attach", targetUid: target.uid };
     }
 
     return null;
@@ -1544,7 +1544,7 @@
     const special = getSpecialAction(item);
     dom.specialButton.hidden = !special;
     if (special) {
-      dom.specialButton.innerHTML = `<span aria-hidden="true">${special.icon}</span> ${special.label}`;
+      dom.specialButton.innerHTML = `${uiIcon(special.icon)} ${special.label}`;
     }
   }
 
@@ -1557,6 +1557,11 @@
     dom.undoButton.disabled = !state.history.length || locked;
     dom.autoSortButton.disabled = locked || !state.items.some(item => item.container === "case");
     dom.validateButton.disabled = locked;
+  }
+
+  // Pictogramme généré (art/ui), teinté par la couleur du bouton via un masque CSS.
+  function uiIcon(name) {
+    return `<span class="ui-icon" style="--icon: url('art/ui/${name}.webp')" aria-hidden="true"></span>`;
   }
 
   // Illustration générée du contrat (scripts/generate-art.py).
@@ -1933,7 +1938,7 @@
       : progress.campaignComplete ? "Campagne terminée — revoir le Protocole noir"
         : hasProgress ? `Poursuivre au protocole ${String(level.number).padStart(2, "0")} — ${level.title}` : "Aucune progression";
     dom.soundButton.classList.toggle("is-muted", muted);
-    dom.soundButton.textContent = muted ? "×" : "♪";
+    dom.soundButton.innerHTML = uiIcon(muted ? "mute" : "sound");
     dom.soundButton.setAttribute("aria-pressed", muted ? "false" : "true");
     dom.soundButton.setAttribute("aria-label", muted ? "Activer le son" : "Couper le son");
     dom.soundButton.title = muted ? "Activer le son" : "Couper le son";

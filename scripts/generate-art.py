@@ -5,6 +5,7 @@
 - art/keyart.webp : illustration de l'écran titre et de l'image de partage
 - art/emblem.webp, art/seal.webp : emblème du jeu et sceau de rang (fond transparent)
 - art/contracts/<id>.webp : illustration de chaque contrat
+- art/ui/<nom>.webp : pictogrammes d'interface, générés en une planche 4 × 4 puis découpés
 Usage : python3 scripts/generate-art.py [nom ...]   Sans argument : les images absentes.
 Nécessite curl, Pillow, NumPy et SciPy.
 """
@@ -59,6 +60,33 @@ CONTRACTS = {
     "random": "a dark warehouse aisle with many identical unmarked crates and a single swinging gold lamp, sense of chance",
     "sandbox": "a calm spacious workshop with a large open empty foam-grid case on a workbench, neat tool wall, warm light",
 }
+UI_ICONS = ["help", "sound", "mute", "fullscreen", "scan", "rotate", "transfer", "load",
+            "heal", "attach", "contracts", "undo", "autosort", "reset", "validate", "close"]
+ART["ui"] = ("1024x1024", None, 90, None, True,
+             "A user interface icon sheet: 16 simple bold line icons arranged in a strict 4 by 4 grid, each icon centered in its "
+             "own equal square cell with generous empty space around it, no cell borders. All icons drawn as clean thick rounded "
+             "strokes in solid flat warm gold color, consistent stroke width, tactical military HUD style, no shading, no gradient, "
+             "no text, no letters, no numbers. Fully transparent background. "
+             "Row 1 left to right: a question mark; a musical note; a speaker with a cross (muted); four corner brackets (fullscreen). "
+             "Row 2: a crosshair reticle (scan target); a circular clockwise arrow (rotate); two horizontal arrows pointing opposite "
+             "ways (swap); a plus sign. Row 3: a medical cross; a plug connector (attach); a clipboard list (contracts); a curved "
+             "arrow turning back left (undo). Row 4: a 3 by 3 grid of small squares (auto arrange); a circular counter-clockwise "
+             "arrow with a dot center (reset); a check mark; a diagonal cross (close).")
+
+def cut_ui(sheet, quality):
+    """Découpe la planche en 16 pictogrammes carrés de 96 px (utilisés comme masques CSS)."""
+    os.makedirs("art/ui", exist_ok=True)
+    cell = sheet.width // 4
+    for index, icon in enumerate(UI_ICONS):
+        x, y = index % 4 * cell, index // 4 * cell
+        tile = sheet.crop((x, y, x + cell, y + cell))
+        tile = tile.crop(tile.getchannel("A").point(lambda a: 255 if a > 24 else 0).getbbox())
+        side = max(tile.size) + 8
+        square = Image.new("RGBA", (side, side))
+        square.paste(tile, ((side - tile.width) // 2, (side - tile.height) // 2))
+        square.resize((96, 96), Image.LANCZOS).save(f"art/ui/{icon}.webp", "WEBP", quality=quality, method=6)
+    return "ui: art/ui/ (16 pictogrammes)"
+
 for cid, scene in CONTRACTS.items():
     ART[cid] = ("1536x1024", f"art/contracts/{cid}.webp", 72, 768, False, SCENE + scene + ".")
 
@@ -75,6 +103,8 @@ def generate(name):
         return f"{name}: ÉCHEC {data.get('error', data)}"
     img = Image.open(io.BytesIO(base64.b64decode(data["data"][0]["b64_json"])))
     img = img.convert("RGBA") if transparent else img.convert("RGB")
+    if name == "ui":
+        return cut_ui(img, quality)
     if name == "emblem":  # ne garder que le métal doré : retire le halo gris et le fond des cases
         px = np.array(img).astype(int)
         gold = (px[..., :3].max(-1) - px[..., :3].min(-1) > 40) & (px[..., 3] > 40)
@@ -89,7 +119,7 @@ def generate(name):
     return f"{name}: {out} {img.size}"
 
 if __name__ == "__main__":
-    names = sys.argv[1:] or [n for n, spec in ART.items() if not os.path.exists(spec[1])]
+    names = sys.argv[1:] or [n for n, spec in ART.items() if not os.path.exists(spec[1] or "art/ui/help.webp")]
     with ThreadPoolExecutor(6) as pool:
         for line in pool.map(generate, names):
             print(line, flush=True)
