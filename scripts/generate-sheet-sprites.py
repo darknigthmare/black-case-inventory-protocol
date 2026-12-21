@@ -3,7 +3,7 @@
 
 Chaque planche réunit plusieurs objets sur fond blanc ; elle est découpée en sprites
 détourés (sprites/<icone>.webp). Coût : 6 crédits Meshy par planche.
-Usage : python3 scripts/generate-sheet-sprites.py [planche ...]   (planches : P, A, B)
+Usage : python3 scripts/generate-sheet-sprites.py [planche ...]   (planches : P, A, B, M, SG, C, PDW, AM, SUP, SC4, HOLO, GRIP, TUBE, MAG, LAS)
 Nécessite curl, Pillow, NumPy et SciPy. L'authentification Meshy est fournie par l'environnement.
 """
 import json, subprocess, sys, time, io
@@ -27,6 +27,30 @@ SHEETS = {
           "cartridges with open lid showing large brass rounds; top right a classic olive drab fragmentation hand grenade with lever and pull ring; "
           "bottom left a light grey cylindrical stun flash grenade with perforated body, pull ring and lever; bottom right a curved rectangular "
           "olive directional training mine on small folding legs.", ["magnumAmmo", "grenade", "flash", "mine"]),
+    # Armes modernes et accessoires indépendants (une image par objet ; les variantes montées partagent l'image de l'arme)
+    "M": ("16:9", "Video game inventory sprite sheet, two items stacked vertically in two separate horizontal rows, side view, muzzle pointing right: "
+          "row 1 a modern semi-automatic marksman rifle with black polymer skeletonized thumbhole stock, long slim ventilated handguard, "
+          "top rail with no optic, short 10-round magazine; row 2 the exact same rifle fitted with a long 4x telescopic sight on the rail.",
+          ["marksman", "marksmanScoped"]),
+    "SG": ("16:9", "Video game inventory item icon: a modern Italian-style dual-mode combat shotgun, black, perforated metal heat shield over "
+           "the barrel, pump fore-end, pistol grip, folding metal stock folded over the top, side view, muzzle pointing right, centered with margin.",
+           ["combatShotgun"]),
+    "C": ("16:9", "Video game inventory sprite sheet, two items stacked vertically in two separate horizontal rows, side view, muzzle pointing right: "
+          "row 1 a modern black tactical carbine with collapsible stock, free-float rail handguard, curved magazine, no optic, no grip; "
+          "row 2 the exact same carbine fitted with a compact holographic red dot sight on top and a vertical foregrip under the handguard.",
+          ["carbine", "carbineKitted"]),
+    "PDW": ("16:9", "Video game inventory item icon: a compact futuristic bullpup personal defense weapon, black polymer, horizontal translucent "
+            "magazine on top, integrated thumbhole trigger guard, side view, muzzle pointing right, centered with margin.", ["pdw"]),
+    "AM": ("16:9", "Video game inventory sprite sheet, two items side by side with wide space between: left a small olive green cardboard box "
+           "of slim brass rifle cartridges with open lid; right a small dark grey plastic box of short pointed bottleneck cartridges with open lid.",
+           ["ammo556", "ammo57"]),
+    "SUP": ("16:9", "Video game inventory item icon: a matte black cylindrical pistol suppressor, side view, horizontal, centered with margin.", ["suppressor"]),
+    "SC4": ("16:9", "Video game inventory item icon: a long black 4x rifle telescopic sight with two mounting rings, side view, horizontal, centered with margin.", ["scope4"]),
+    "HOLO": ("1:1", "Video game inventory item icon: a compact black holographic red dot weapon sight with rectangular glass window, three-quarter view, centered with margin.", ["holo"]),
+    "GRIP": ("1:1", "Video game inventory item icon: a black polymer vertical foregrip with rail clamp, side view, upright, centered with margin.", ["foregrip"]),
+    "TUBE": ("16:9", "Video game inventory item icon: a long slim black shotgun magazine extension tube with a small barrel clamp bracket near one end and a sling loop on the end cap, thinner than a suppressor, side view, horizontal, centered with margin.", ["tubeExt"]),
+    "MAG": ("1:1", "Video game inventory item icon: a long straight black extended submachine gun magazine, side view, upright, centered with margin.", ["extMag"]),
+    "LAS": ("1:1", "Video game inventory item icon: a compact black tactical laser aiming module with rail clamp and small lens, three-quarter view, isolated on pure white, centered with margin.", ["laser"]),
 }
 
 def curl(*args, data=None):
@@ -78,7 +102,9 @@ def save(icon, sprite):
 if __name__ == "__main__":
     for key in sys.argv[1:] or SHEETS:
         aspect, prompt, icons = SHEETS[key]
-        sprites = list(cut(generate(aspect, prompt), len(icons)))
+        sheet = generate(aspect, prompt)
+        sheet.save(f"/tmp/sheet-{key}.png")
+        sprites = list(cut(sheet, len(icons)))
         if len(sprites) != len(icons):
             raise SystemExit(f"Planche {key} : {len(sprites)} objets détectés, {len(icons)} attendus")
         for icon, sprite in zip(icons, sprites):

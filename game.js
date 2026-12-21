@@ -99,6 +99,26 @@
       description: "Pistolet-mitrailleur compact à haute cadence. Consomme rapidement les munitions de 9 mm.",
       weapon: { ammoType: "9mm", capacity: 30, ammoLabel: "9 mm" },
     },
+    marksman: {
+      name: "Fusil semi-auto S-8", short: "S-8", category: "weapon", color: "#9aa08a", w: 7, h: 2, icon: "marksman",
+      description: "Fusil de précision semi-automatique à crosse squelette. Accepte la lunette ZF-4.",
+      weapon: { ammoType: "556", capacity: 10, ammoLabel: "5,56" },
+    },
+    combatShotgun: {
+      name: "Fusil de combat SP-12", short: "SP-12", category: "weapon", color: "#8f9a86", w: 6, h: 2, icon: "combatShotgun",
+      description: "Fusil de combat à double mode et crosse repliée. Accepte le tube prolongateur.",
+      weapon: { ammoType: "shell", capacity: 8, ammoLabel: "Cal. 12" },
+    },
+    carbine: {
+      name: "Carabine modulaire AR-4", short: "AR-4", category: "weapon", color: "#a2a184", w: 6, h: 2, icon: "carbine",
+      description: "Carabine tactique à rail complet. Accepte le viseur holographique et la poignée verticale.",
+      weapon: { ammoType: "556", capacity: 30, ammoLabel: "5,56" },
+    },
+    pdw: {
+      name: "PDW Merlin", short: "MERLIN", category: "weapon", color: "#8e968c", w: 4, h: 2, icon: "pdw",
+      description: "Arme de défense compacte en bullpup, chargeur horizontal de grande capacité. Accepte le module laser.",
+      weapon: { ammoType: "57", capacity: 50, ammoLabel: "5,7" },
+    },
     knife: {
       name: "Couteau terrain", short: "COUTEAU", category: "equipment", color: "#9facad", w: 4, h: 1, icon: "knife",
       description: "Lame polyvalente pour l’exploration et les situations de dernier recours.",
@@ -122,6 +142,16 @@
       name: "Cartouches .44", short: ".44", category: "ammo", color: "#b08d4a", w: 2, h: 1, icon: "magnumAmmo",
       description: "Cartouches lourdes destinées au revolver M-66.",
       ammo: { ammoType: "magnum", defaultQuantity: 6, label: ".44" },
+    },
+    ammo556: {
+      name: "Munitions 5,56", short: "5,56", category: "ammo", color: "#8c9b62", w: 2, h: 1, icon: "ammo556",
+      description: "Cartouches de 5,56 mm pour le S-8 et l’AR-4.",
+      ammo: { ammoType: "556", defaultQuantity: 20, label: "5,56" },
+    },
+    ammo57: {
+      name: "Munitions 5,7", short: "5,7", category: "ammo", color: "#8a8f92", w: 2, h: 1, icon: "ammo57",
+      description: "Cartouches perforantes de 5,7 mm pour la PDW Merlin.",
+      ammo: { ammoType: "57", defaultQuantity: 25, label: "5,7" },
     },
     greenHerb: {
       name: "Herbe médicinale", short: "HERBE V", category: "healing", color: "#65a86c", w: 1, h: 2, icon: "herb",
@@ -164,6 +194,41 @@
       name: "Lunette OX-2", short: "OX-2", category: "attachment", color: "#7d9da0", w: 2, h: 1, icon: "scope",
       description: "Optique grossissante compatible avec la carabine L-7. Le montage libère son espace de rangement.",
       attachment: { target: "rifle", slot: "scope" },
+    },
+    suppressor: {
+      name: "Silencieux S-9", short: "SILENC.", category: "attachment", color: "#7f8a86", w: 2, h: 1, icon: "suppressor",
+      description: "Réducteur de son vissable pour le pistolet V9. Le montage libère son espace de rangement.",
+      attachment: { target: "pistol", slot: "muzzle" },
+    },
+    scope4: {
+      name: "Lunette ZF-4", short: "ZF-4", category: "attachment", color: "#7d9da0", w: 3, h: 1, icon: "scope4",
+      description: "Lunette de tir grossissement 4× pour le fusil S-8. Le montage libère son espace de rangement.",
+      attachment: { target: "marksman", slot: "scope" },
+    },
+    holo: {
+      name: "Viseur holographique HX", short: "HOLO", category: "attachment", color: "#86a090", w: 1, h: 1, icon: "holo",
+      description: "Viseur à point rouge pour l’AR-4. Le montage libère son espace de rangement.",
+      attachment: { target: "carbine", slot: "optic" },
+    },
+    foregrip: {
+      name: "Poignée verticale", short: "POIGNÉE", category: "attachment", color: "#868d7c", w: 1, h: 2, icon: "foregrip",
+      description: "Poignée avant sur rail pour l’AR-4. Le montage libère son espace de rangement.",
+      attachment: { target: "carbine", slot: "grip" },
+    },
+    tubeExt: {
+      name: "Tube prolongateur", short: "TUBE", category: "attachment", color: "#7f8a7a", w: 3, h: 1, icon: "tubeExt",
+      description: "Extension de magasin tubulaire pour le SP-12. Le montage libère son espace de rangement.",
+      attachment: { target: "combatShotgun", slot: "tube" },
+    },
+    extMag: {
+      name: "Chargeur long K-50", short: "CHARG.", category: "attachment", color: "#8b8f83", w: 1, h: 2, icon: "extMag",
+      description: "Chargeur droit de grande longueur pour le PM Kestrel. Le montage libère son espace de rangement.",
+      attachment: { target: "smg", slot: "mag" },
+    },
+    laser: {
+      name: "Module laser LX", short: "LASER", category: "attachment", color: "#7f9a8d", w: 1, h: 1, icon: "laser",
+      description: "Module de visée laser sur rail pour la PDW Merlin. Le montage libère son espace de rangement.",
+      attachment: { target: "pdw", slot: "rail" },
     },
     antenna: {
       name: "Antenne relais AR-3", short: "ANTENNE", category: "attachment", color: "#8fa07a", w: 1, h: 3, icon: "antenna",
@@ -1424,8 +1489,9 @@
     const def = getDef(item);
     const rotation = item.rot ? 90 : 0;
     const quantity = def.ammo ? `<span class="item-quantity">${item.quantity}</span>` : "";
-    const ammo = def.weapon ? `<span class="item-ammo">${item.loaded}/${def.weapon.capacity}${item.attachments?.scope ? " · OX" : ""}</span>` : "";
-    const mods = mountedAttachments(item).filter(id => id !== "scope");
+    const ammo = def.weapon ? `<span class="item-ammo">${item.loaded}/${def.weapon.capacity}${item.defId === "rifle" && item.attachments?.scope ? " · OX" : ""}</span>` : "";
+    const shown = spriteVariant(item)?.slots || [];
+    const mods = mountedAttachments(item).filter(id => !shown.includes(ITEM_DEFS[id].attachment.slot));
     const modsHtml = mods.length ? `<span class="item-mods">${mods.map(id => iconHtml(ITEM_DEFS[id].icon)).join("")}</span>` : "";
     return `<div class="item-shell">
       <div class="item-art${rotation ? " is-rotated" : ""}">${iconHtml(spriteFor(item))}</div>
@@ -1438,9 +1504,19 @@
     return ATTACHMENTS.filter(({ target, slot }) => target === item.defId && item.attachments?.[slot]).map(({ id }) => id);
   }
 
+  // Sprites d'armes équipées : la variante s'affiche quand tous ses emplacements sont montés.
+  const SPRITE_VARIANTS = [
+    { defId: "rifle", slots: ["scope"], sprite: "rifleScoped" },
+    { defId: "marksman", slots: ["scope"], sprite: "marksmanScoped" },
+    { defId: "carbine", slots: ["optic", "grip"], sprite: "carbineKitted" },
+  ];
+
+  function spriteVariant(item) {
+    return SPRITE_VARIANTS.find(({ defId, slots }) => defId === item.defId && slots.every(slot => item.attachments?.[slot]));
+  }
+
   function spriteFor(item) {
-    const icon = getDef(item).icon;
-    return icon === "rifle" && item.attachments?.scope ? "rifleScoped" : icon;
+    return spriteVariant(item)?.sprite || getDef(item).icon;
   }
 
   function iconHtml(type) {
@@ -1528,7 +1604,8 @@
     dom.inspectorPosition.textContent = `${containerLabel(item.container)} · ${String.fromCharCode(65 + item.x)}${item.y + 1}`;
 
     if (def.weapon) {
-      dom.inspectorState.textContent = `${item.loaded}/${def.weapon.capacity} ${def.weapon.ammoLabel}${item.attachments?.scope ? " · OX-2 montée" : ""}`;
+      const mods = mountedAttachments(item).map(id => ITEM_DEFS[id].short).join(", ");
+      dom.inspectorState.textContent = `${item.loaded}/${def.weapon.capacity} ${def.weapon.ammoLabel}${mods ? ` · ${mods}` : ""}`;
     } else if (def.ammo) {
       dom.inspectorState.textContent = `${item.quantity} cartouche${item.quantity > 1 ? "s" : ""}`;
     } else if (def.healing) {
@@ -2034,6 +2111,9 @@
         I("ammo9", { quantity: 30 }), I("ammo9", { quantity: 18 }), I("shells", { quantity: 6 }), I("shells", { quantity: 5 }), I("rifleAmmo", { quantity: 10 }), I("magnumAmmo", { quantity: 6 }),
         I("greenHerb"), I("redHerb"), I("spray"), I("ration"), I("grenade"), I("flash"), I("mine"), I("scope"), I("armor"), I("battery"), I("radio"), I("toolkit"), I("keycard"), I("relic"), I("sample"),
         I("antenna"), I("coolant"), I("straps"), I("powerCell"),
+        // Armes modernes et accessoires, livrés dans la mallette
+        ...["marksman", "combatShotgun", "carbine", "pdw", "ammo556", "ammo57", "suppressor", "scope4", "holo", "foregrip", "tubeExt", "extMag", "laser"]
+          .map(defId => I(defId, { container: "case", ...(ITEM_DEFS[defId].weapon ? { loaded: 2 } : {}) })),
       ],
     };
   }

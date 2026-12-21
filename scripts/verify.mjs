@@ -68,14 +68,14 @@ for (const art of ["art/emblem.webp", "art/seal.webp", ...[...Array(12)].map((_,
   await access(art);
   assert(serviceWorker.includes(`"./${art}"`), `${art} doit être précaché`);
 }
-const rasterSprites = [...new Set([...game.matchAll(/category: "\w+",[^\n]*icon: "(\w+)"/g)].map(match => match[1]))].concat("rifleScoped");
-assert(rasterSprites.length >= 26, "La liste des icônes d’objets est introuvable");
+const rasterSprites = [...new Set([...game.matchAll(/category: "\w+",[^\n]*icon: "(\w+)"/g)].map(match => match[1]))].concat([...game.matchAll(/sprite: "(\w+)"/g)].map(match => match[1]));
+assert(rasterSprites.length >= 45, "La liste des icônes d’objets est introuvable");
 for (const sprite of rasterSprites) {
   await access(`sprites/${sprite}.webp`);
   assert(serviceWorker.includes(`"./sprites/${sprite}.webp"`), `sprites/${sprite}.webp doit être précaché`);
 }
 
-assert(serviceWorker.includes('const CACHE = "black-case-v14"'), "Version de cache PWA inattendue");
+assert(serviceWorker.includes('const CACHE = "black-case-v15"'), "Version de cache PWA inattendue");
 assert(serviceWorker.includes("self.skipWaiting()") && serviceWorker.includes("self.clients.claim()"), "Le cycle de mise à jour du service worker est incomplet");
 assert(serviceWorker.includes('request.mode === "navigate"'), "Le repli de navigation hors ligne est absent");
 for (const file of requiredFiles.filter(file => !["service-worker.js", "vercel.json"].includes(file))) {
@@ -88,4 +88,4 @@ assert(headers.includes("/service-worker.js") && headers.includes("must-revalida
 assert(headers.includes("/manifest.webmanifest") && headers.includes("application/manifest+json"), "Le manifeste doit recevoir son type MIME");
 assert(headers.includes("X-Frame-Options") && headers.includes("Permissions-Policy"), "Les en-têtes de sécurité attendus sont absents");
 
-console.log("VERIFY_OK: noyau, 12 contrats, 3 modes, sauvegarde V2 et shell PWA v14 validés.");
+console.log("VERIFY_OK: noyau, 12 contrats, 3 modes, sauvegarde V2 et shell PWA v15 validés.");
