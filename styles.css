@@ -346,6 +346,7 @@ kbd { border: 1px solid var(--line-strong); background: rgba(255,255,255,.04); p
 .help-card { width: min(880px, 100%); }
 .help-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); }
 .help-grid article { padding: 20px; background: #121814; user-select: text; -webkit-user-select: text; }
+.help-icon { display: block; width: 34px; height: 34px; margin-bottom: 10px; color: var(--accent); }
 .help-grid strong { color: var(--accent-2); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 .help-grid p { color: var(--muted); font-size: 11px; line-height: 1.65; margin: 8px 0 0; }
 
