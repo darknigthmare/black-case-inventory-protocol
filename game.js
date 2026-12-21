@@ -128,7 +128,7 @@
       healing: { amount: 35 }, combine: { with: "redHerb", result: "mixedHerb" },
     },
     redHerb: {
-      name: "Catalyseur rouge", short: "HERBE R", category: "healing", color: "#b95c59", w: 1, h: 2, icon: "herb",
+      name: "Catalyseur rouge", short: "HERBE R", category: "healing", color: "#b95c59", w: 1, h: 2, icon: "catalyst",
       description: "Catalyseur sans effet seul. Combiné à une herbe médicinale, il produit un soin complet.",
       combine: { with: "greenHerb", result: "mixedHerb" },
     },
@@ -1409,6 +1409,7 @@
       case "shells": return `<svg ${common}><g ${stroke}><rect x="15" y="18" width="90" height="38" rx="3"/><path d="M30 46V26h11v20zm24 0V26h11v20zm24 0V26h11v20"/></g></svg>`;
       case "magnumAmmo": return `<svg ${common}><g ${stroke}><rect x="15" y="19" width="90" height="37" rx="3"/><circle cx="35" cy="37" r="9"/><circle cx="60" cy="37" r="9"/><circle cx="85" cy="37" r="9"/></g></svg>`;
       case "herb": return `<svg ${common}><g ${stroke}><path d="M60 62V30M58 41C39 39 31 28 28 13c18 1 29 10 30 28zm4 2c18-2 28-12 30-28-17 1-28 11-30 28zM58 53C44 52 37 44 35 33c13 1 21 7 23 20z"/></g></svg>`;
+      case "catalyst": return `<svg ${common}><g ${stroke}><path d="M60 64V36M60 46c-9-1-15-6-17-14 9 0 15 5 17 14z"/><circle cx="60" cy="25" r="8"/><circle cx="47" cy="15" r="6"/><circle cx="73" cy="15" r="6"/></g></svg>`;
       case "mixedHerb": return `<svg ${common}><g ${stroke}><path d="M60 62V30M58 41C39 39 31 28 28 13c18 1 29 10 30 28zm4 2c18-2 28-12 30-28-17 1-28 11-30 28z"/><circle cx="60" cy="38" r="25" stroke-dasharray="7 7"/></g></svg>`;
       case "spray": return `<svg ${common}><g ${stroke}><path d="M43 16h34v45H43zM49 9h22v7H49zM77 24h13"/><path d="M55 34h10m-5-5v10"/></g></svg>`;
       case "ration": return `<svg ${common}><g ${stroke}><path d="M24 21h72l8 15-8 16H24L16 36z"/><path d="M41 28h38M41 36h31M41 44h25"/></g></svg>`;

@@ -40,7 +40,7 @@ Puis ouvrir `http://localhost:8080`.
 - Progression de campagne non régressive, records par contrat et état de campagne terminée.
 - Interface responsive compatible souris, clavier et tactile, avec dialogues modaux, focus restauré et objectifs détaillés.
 - Sons procéduraux sans ressource externe.
-- Fonctionnement hors ligne et manifeste PWA.
+- Fonctionnement hors ligne et manifeste PWA (icônes SVG, PNG 192/512, maskable et Apple, image de partage social).
 
 ## Vérification
 
@@ -50,6 +50,8 @@ Le projet ne nécessite aucune dépendance d’exécution. Avec Node.js install�
 npm test
 npm run build
 ```
+
+Les images raster (`icons/`, `og-image.png`) se régénèrent depuis leurs sources vectorielles avec `node scripts/render-assets.mjs` (Playwright requis).
 
 Ces contrôles valident la syntaxe JavaScript, le noyau de placement, les rotations, limites, collisions, superpositions, le solveur, les 12 contrats, les trois modes, la sauvegarde V2 et le shell PWA. La release est ensuite contrôlée dans un vrai navigateur sur desktop et mobile, y compris hors ligne.
 

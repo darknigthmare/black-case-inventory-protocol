@@ -1,4 +1,4 @@
-const CACHE = "black-case-v4";
+const CACHE = "black-case-v5";
 const SHELL = [
   "./",
   "./index.html",
@@ -6,6 +6,10 @@ const SHELL = [
   "./game-core.js",
   "./game.js",
   "./icon.svg",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-maskable-512.png",
+  "./icons/apple-touch-icon.png",
   "./manifest.webmanifest",
 ];
 
