@@ -9,7 +9,16 @@
   <meta name="description" content="BLACK CASE — jeu original de rangement tactique de mallette et de coffre." />
   <title>BLACK CASE — Inventory Protocol</title>
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="BLACK CASE — Inventory Protocol" />
+  <meta property="og:description" content="Jeu original de rangement tactique de mallette, jouable hors ligne." />
+  <meta property="og:image" content="https://black-case-inventory-protocol.vercel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -19,7 +28,7 @@
 
     <header class="topbar">
       <button id="brandButton" class="brand" type="button" aria-label="Retour au menu principal">
-        <span class="brand-mark" aria-hidden="true">▦</span>
+        <span class="brand-mark" aria-hidden="true"><img src="art/emblem.webp" alt="" /></span>
         <span>
           <strong>BLACK CASE</strong>
           <small>INVENTORY PROTOCOL</small>
@@ -32,9 +41,9 @@
       </div>
 
       <div class="top-actions">
-        <button id="helpButton" class="icon-button" type="button" aria-label="Afficher l’aide" title="Aide">?</button>
-        <button id="soundButton" class="icon-button" type="button" aria-label="Couper le son" aria-pressed="true" title="Couper le son">♪</button>
-        <button id="fullscreenButton" class="icon-button" type="button" aria-label="Plein écran" title="Plein écran">⛶</button>
+        <button id="helpButton" class="icon-button" type="button" aria-label="Afficher l’aide" title="Aide"><span class="ui-icon" style="--icon: url('art/ui/help.webp')" aria-hidden="true"></span></button>
+        <button id="soundButton" class="icon-button" type="button" aria-label="Couper le son" aria-pressed="true" title="Couper le son"><span class="ui-icon" style="--icon: url('art/ui/sound.webp')" aria-hidden="true"></span></button>
+        <button id="fullscreenButton" class="icon-button" type="button" aria-label="Plein écran" title="Plein écran"><span class="ui-icon" style="--icon: url('art/ui/fullscreen.webp')" aria-hidden="true"></span></button>
       </div>
       <div id="connectionStatus" class="connection-status" role="status" hidden></div>
     </header>
@@ -123,7 +132,7 @@
             <span id="selectionIndex">—</span>
           </div>
           <div id="emptyInspector" class="empty-inspector">
-            <span class="scan-glyph" aria-hidden="true">⌖</span>
+            <span class="scan-glyph" aria-hidden="true"><span class="ui-icon" style="--icon: url('art/ui/scan.webp')" aria-hidden="true"></span></span>
             <strong>AUCUNE SÉLECTION</strong>
             <p>Touchez ou cliquez sur un objet pour afficher ses actions.</p>
           </div>
@@ -140,27 +149,27 @@
               <div><dt>Position</dt><dd id="inspectorPosition">—</dd></div>
             </dl>
             <div class="inspector-actions">
-              <button id="rotateButton" class="action-button" type="button"><span aria-hidden="true">↻</span> Pivoter</button>
-              <button id="transferButton" class="action-button" type="button"><span aria-hidden="true">⇄</span> Transférer</button>
-              <button id="specialButton" class="action-button accent" type="button" hidden><span aria-hidden="true">＋</span> Action</button>
+              <button id="rotateButton" class="action-button" type="button"><span class="ui-icon" style="--icon: url('art/ui/rotate.webp')" aria-hidden="true"></span> Pivoter</button>
+              <button id="transferButton" class="action-button" type="button"><span class="ui-icon" style="--icon: url('art/ui/transfer.webp')" aria-hidden="true"></span> Transférer</button>
+              <button id="specialButton" class="action-button accent" type="button" hidden><span class="ui-icon" style="--icon: url('art/ui/load.webp')" aria-hidden="true"></span> Action</button>
             </div>
           </div>
         </aside>
       </section>
 
       <section class="command-bar" aria-label="Commandes générales">
-        <button id="contractsButton" class="command-button" type="button"><span aria-hidden="true">☷</span><strong>Contrats</strong><small>Choisir un niveau</small></button>
-        <button id="undoButton" class="command-button" type="button"><span aria-hidden="true">↶</span><strong>Annuler</strong><small>Dernière action</small></button>
-        <button id="autoSortButton" class="command-button" type="button"><span aria-hidden="true">▦</span><strong>Auto-ranger</strong><small>Mallette uniquement</small></button>
-        <button id="resetButton" class="command-button" type="button"><span aria-hidden="true">⟲</span><strong>Réinitialiser</strong><small>Recommencer</small></button>
-        <button id="validateButton" class="command-button primary" type="button"><span aria-hidden="true">✓</span><strong>Valider</strong><small>Contrôler le chargement</small></button>
+        <button id="contractsButton" class="command-button" type="button"><span class="ui-icon" style="--icon: url('art/ui/contracts.webp')" aria-hidden="true"></span><strong>Contrats</strong><small>Choisir un niveau</small></button>
+        <button id="undoButton" class="command-button" type="button"><span class="ui-icon" style="--icon: url('art/ui/undo.webp')" aria-hidden="true"></span><strong>Annuler</strong><small>Dernière action</small></button>
+        <button id="autoSortButton" class="command-button" type="button"><span class="ui-icon" style="--icon: url('art/ui/autosort.webp')" aria-hidden="true"></span><strong>Auto-ranger</strong><small>Mallette uniquement</small></button>
+        <button id="resetButton" class="command-button" type="button"><span class="ui-icon" style="--icon: url('art/ui/reset.webp')" aria-hidden="true"></span><strong>Réinitialiser</strong><small>Recommencer</small></button>
+        <button id="validateButton" class="command-button primary" type="button"><span class="ui-icon" style="--icon: url('art/ui/validate.webp')" aria-hidden="true"></span><strong>Valider</strong><small>Contrôler le chargement</small></button>
       </section>
     </main>
 
     <section id="startScreen" class="overlay start-screen" role="dialog" aria-modal="true" aria-labelledby="startTitle" tabindex="-1">
       <div class="start-card">
         <div class="title-lockup">
-          <span class="logo-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <img class="logo-emblem" src="art/emblem.webp" alt="" aria-hidden="true" />
           <div>
             <span class="eyebrow">TACTICAL PACKING GAME</span>
             <h1 id="startTitle">BLACK CASE</h1>
@@ -171,8 +180,8 @@
         <div class="menu-actions">
           <button id="newCampaignButton" class="menu-button primary" type="button"><strong>Recommencer la campagne</strong><span>Protocole 01, records conservés</span></button>
           <button id="continueButton" class="menu-button" type="button"><strong>Continuer</strong><span id="continueLabel">Aucune progression</span></button>
-          <button id="randomButton" class="menu-button" type="button"><strong>Contrat aléatoire</strong><span>Nouvelle cargaison à chaque partie</span></button>
-          <button id="sandboxButton" class="menu-button" type="button"><strong>Bac à sable</strong><span>Grande mallette, aucune pression</span></button>
+          <button id="randomButton" class="menu-button has-art" style="--art: url('art/contracts/random.webp')" type="button"><strong>Contrat aléatoire</strong><span>Nouvelle cargaison à chaque partie</span></button>
+          <button id="sandboxButton" class="menu-button has-art" style="--art: url('art/contracts/sandbox.webp')" type="button"><strong>Bac à sable</strong><span>Grande mallette, aucune pression</span></button>
         </div>
         <div class="start-footer">
           <span>Jeu original hors ligne</span>
@@ -185,7 +194,7 @@
       <div class="modal-card contracts-card">
         <header class="modal-header">
           <div><span class="eyebrow">CAMPAGNE</span><h2 id="contractsTitle">SÉLECTION DU CONTRAT</h2></div>
-          <button class="close-button" data-close="contractsOverlay" type="button" aria-label="Fermer">×</button>
+          <button class="close-button" data-close="contractsOverlay" type="button" aria-label="Fermer"><span class="ui-icon" style="--icon: url('art/ui/close.webp')" aria-hidden="true"></span></button>
         </header>
         <div id="contractsGrid" class="contracts-grid"></div>
       </div>
@@ -195,17 +204,17 @@
       <div class="modal-card help-card">
         <header class="modal-header">
           <div><span class="eyebrow">MANUEL TERRAIN</span><h2 id="helpTitle">COMMANDES & RÈGLES</h2></div>
-          <button class="close-button" data-close="helpOverlay" type="button" aria-label="Fermer">×</button>
+          <button class="close-button" data-close="helpOverlay" type="button" aria-label="Fermer"><span class="ui-icon" style="--icon: url('art/ui/close.webp')" aria-hidden="true"></span></button>
         </header>
         <div class="help-grid">
-          <article><strong>Déplacer</strong><p>Glissez un objet vers une grille. Il se verrouille automatiquement sur les cases libres.</p></article>
-          <article><strong>Pivoter</strong><p>Sélectionnez un objet puis utilisez <kbd>R</kbd>, le bouton Pivoter ou un double-clic.</p></article>
-          <article><strong>Transférer</strong><p>Utilisez <kbd>Espace</kbd> ou Transférer pour trouver automatiquement une place dans l’autre grille.</p></article>
-          <article><strong>Optimiser</strong><p>Chargez les munitions, utilisez les soins et combinez certains composants afin de libérer de la place.</p></article>
-          <article><strong>Valider</strong><p>Le contrat est terminé lorsque le coffre est vide et que les conditions particulières sont respectées.</p></article>
-          <article><strong>Mobile</strong><p>Touchez un objet pour le sélectionner, glissez-le pour le déplacer et utilisez les commandes de l’inspecteur.</p></article>
-          <article><strong>Score & rang</strong><p>Le temps est comparé au par du contrat. Les déplacements, rotations, ressources gaspillées et l’auto-rangement réduisent le score.</p></article>
-          <article><strong>Sauvegarde</strong><p>La partie active, la santé, les objets et leurs positions sont enregistrés localement après chaque action et à la fermeture.</p></article>
+          <article><span class="ui-icon help-icon" style="--icon: url('art/manual/move.webp')" aria-hidden="true"></span><strong>Déplacer</strong><p>Glissez un objet vers une grille. Il se verrouille automatiquement sur les cases libres.</p></article>
+          <article><span class="ui-icon help-icon" style="--icon: url('art/manual/rotate.webp')" aria-hidden="true"></span><strong>Pivoter</strong><p>Sélectionnez un objet puis utilisez <kbd>R</kbd>, le bouton Pivoter ou un double-clic.</p></article>
+          <article><span class="ui-icon help-icon" style="--icon: url('art/manual/transfer.webp')" aria-hidden="true"></span><strong>Transférer</strong><p>Utilisez <kbd>Espace</kbd> ou Transférer pour trouver automatiquement une place dans l’autre grille.</p></article>
+          <article><span class="ui-icon help-icon" style="--icon: url('art/manual/optimize.webp')" aria-hidden="true"></span><strong>Optimiser</strong><p>Chargez les munitions, utilisez les soins et combinez certains composants afin de libérer de la place.</p></article>
+          <article><span class="ui-icon help-icon" style="--icon: url('art/manual/validate.webp')" aria-hidden="true"></span><strong>Valider</strong><p>Le contrat est terminé lorsque le coffre est vide et que les conditions particulières sont respectées.</p></article>
+          <article><span class="ui-icon help-icon" style="--icon: url('art/manual/mobile.webp')" aria-hidden="true"></span><strong>Mobile</strong><p>Touchez un objet pour le sélectionner, glissez-le pour le déplacer et utilisez les commandes de l’inspecteur.</p></article>
+          <article><span class="ui-icon help-icon" style="--icon: url('art/manual/score.webp')" aria-hidden="true"></span><strong>Score & rang</strong><p>Le temps est comparé au par du contrat. Les déplacements, rotations, ressources gaspillées et l’auto-rangement réduisent le score.</p></article>
+          <article><span class="ui-icon help-icon" style="--icon: url('art/manual/save.webp')" aria-hidden="true"></span><strong>Sauvegarde</strong><p>La partie active, la santé, les objets et leurs positions sont enregistrés localement après chaque action et à la fermeture.</p></article>
         </div>
       </div>
     </section>

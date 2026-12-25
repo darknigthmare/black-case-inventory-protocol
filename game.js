@@ -13,6 +13,7 @@
     contractsOverlay: $("#contractsOverlay"),
     helpOverlay: $("#helpOverlay"),
     resultOverlay: $("#resultOverlay"),
+    resultCard: $("#resultOverlay .result-card"),
     caseBoard: $("#caseBoard"),
     storageBoard: $("#storageBoard"),
     dragGhost: $("#dragGhost"),
@@ -98,6 +99,26 @@
       description: "Pistolet-mitrailleur compact à haute cadence. Consomme rapidement les munitions de 9 mm.",
       weapon: { ammoType: "9mm", capacity: 30, ammoLabel: "9 mm" },
     },
+    marksman: {
+      name: "Fusil semi-auto S-8", short: "S-8", category: "weapon", color: "#9aa08a", w: 7, h: 2, icon: "marksman",
+      description: "Fusil de précision semi-automatique à crosse squelette. Accepte la lunette ZF-4.",
+      weapon: { ammoType: "556", capacity: 10, ammoLabel: "5,56" },
+    },
+    combatShotgun: {
+      name: "Fusil de combat SP-12", short: "SP-12", category: "weapon", color: "#8f9a86", w: 6, h: 2, icon: "combatShotgun",
+      description: "Fusil de combat à double mode et crosse repliée. Accepte le tube prolongateur.",
+      weapon: { ammoType: "shell", capacity: 8, ammoLabel: "Cal. 12" },
+    },
+    carbine: {
+      name: "Carabine modulaire AR-4", short: "AR-4", category: "weapon", color: "#a2a184", w: 6, h: 2, icon: "carbine",
+      description: "Carabine tactique à rail complet. Accepte le viseur holographique et la poignée verticale.",
+      weapon: { ammoType: "556", capacity: 30, ammoLabel: "5,56" },
+    },
+    pdw: {
+      name: "PDW Merlin", short: "MERLIN", category: "weapon", color: "#8e968c", w: 4, h: 2, icon: "pdw",
+      description: "Arme de défense compacte en bullpup, chargeur horizontal de grande capacité. Accepte le module laser.",
+      weapon: { ammoType: "57", capacity: 50, ammoLabel: "5,7" },
+    },
     knife: {
       name: "Couteau terrain", short: "COUTEAU", category: "equipment", color: "#9facad", w: 4, h: 1, icon: "knife",
       description: "Lame polyvalente pour l’exploration et les situations de dernier recours.",
@@ -122,13 +143,23 @@
       description: "Cartouches lourdes destinées au revolver M-66.",
       ammo: { ammoType: "magnum", defaultQuantity: 6, label: ".44" },
     },
+    ammo556: {
+      name: "Munitions 5,56", short: "5,56", category: "ammo", color: "#8c9b62", w: 2, h: 1, icon: "ammo556",
+      description: "Cartouches de 5,56 mm pour le S-8 et l’AR-4.",
+      ammo: { ammoType: "556", defaultQuantity: 20, label: "5,56" },
+    },
+    ammo57: {
+      name: "Munitions 5,7", short: "5,7", category: "ammo", color: "#8a8f92", w: 2, h: 1, icon: "ammo57",
+      description: "Cartouches perforantes de 5,7 mm pour la PDW Merlin.",
+      ammo: { ammoType: "57", defaultQuantity: 25, label: "5,7" },
+    },
     greenHerb: {
       name: "Herbe médicinale", short: "HERBE V", category: "healing", color: "#65a86c", w: 1, h: 2, icon: "herb",
       description: "Plante médicinale qui restaure une partie de l’état de l’opérateur.",
       healing: { amount: 35 }, combine: { with: "redHerb", result: "mixedHerb" },
     },
     redHerb: {
-      name: "Catalyseur rouge", short: "HERBE R", category: "healing", color: "#b95c59", w: 1, h: 2, icon: "herb",
+      name: "Catalyseur rouge", short: "HERBE R", category: "healing", color: "#b95c59", w: 1, h: 2, icon: "catalyst",
       description: "Catalyseur sans effet seul. Combiné à une herbe médicinale, il produit un soin complet.",
       combine: { with: "greenHerb", result: "mixedHerb" },
     },
@@ -164,6 +195,61 @@
       description: "Optique grossissante compatible avec la carabine L-7. Le montage libère son espace de rangement.",
       attachment: { target: "rifle", slot: "scope" },
     },
+    suppressor: {
+      name: "Silencieux S-9", short: "SILENC.", category: "attachment", color: "#7f8a86", w: 2, h: 1, icon: "suppressor",
+      description: "Réducteur de son vissable pour le pistolet V9. Le montage libère son espace de rangement.",
+      attachment: { target: "pistol", slot: "muzzle" },
+    },
+    scope4: {
+      name: "Lunette ZF-4", short: "ZF-4", category: "attachment", color: "#7d9da0", w: 3, h: 1, icon: "scope4",
+      description: "Lunette de tir grossissement 4× pour le fusil S-8. Le montage libère son espace de rangement.",
+      attachment: { target: "marksman", slot: "scope" },
+    },
+    holo: {
+      name: "Viseur holographique HX", short: "HOLO", category: "attachment", color: "#86a090", w: 1, h: 1, icon: "holo",
+      description: "Viseur à point rouge pour l’AR-4. Le montage libère son espace de rangement.",
+      attachment: { target: "carbine", slot: "optic" },
+    },
+    foregrip: {
+      name: "Poignée verticale", short: "POIGNÉE", category: "attachment", color: "#868d7c", w: 1, h: 2, icon: "foregrip",
+      description: "Poignée avant sur rail pour l’AR-4. Le montage libère son espace de rangement.",
+      attachment: { target: "carbine", slot: "grip" },
+    },
+    tubeExt: {
+      name: "Tube prolongateur", short: "TUBE", category: "attachment", color: "#7f8a7a", w: 3, h: 1, icon: "tubeExt",
+      description: "Extension de magasin tubulaire pour le SP-12. Le montage libère son espace de rangement.",
+      attachment: { target: "combatShotgun", slot: "tube" },
+    },
+    extMag: {
+      name: "Chargeur long K-50", short: "CHARG.", category: "attachment", color: "#8b8f83", w: 1, h: 2, icon: "extMag",
+      description: "Chargeur droit de grande longueur pour le PM Kestrel. Le montage libère son espace de rangement.",
+      attachment: { target: "smg", slot: "mag" },
+    },
+    laser: {
+      name: "Module laser LX", short: "LASER", category: "attachment", color: "#7f9a8d", w: 1, h: 1, icon: "laser",
+      description: "Module de visée laser sur rail pour la PDW Merlin. Le montage libère son espace de rangement.",
+      attachment: { target: "pdw", slot: "rail" },
+    },
+    antenna: {
+      name: "Antenne relais AR-3", short: "ANTENNE", category: "attachment", color: "#8fa07a", w: 1, h: 3, icon: "antenna",
+      description: "Antenne télescopique longue portée pour la radio tactique. Le montage libère son espace de rangement.",
+      attachment: { target: "radio", slot: "antenna" },
+    },
+    coolant: {
+      name: "Cartouche cryogénique", short: "CRYO", category: "attachment", color: "#7ec2b8", w: 1, h: 2, icon: "coolant",
+      description: "Recharge de refroidissement pour l’échantillon cryogénique. Le montage libère son espace de rangement.",
+      attachment: { target: "sample", slot: "coolant" },
+    },
+    straps: {
+      name: "Sangles de portage", short: "SANGLES", category: "attachment", color: "#8d9468", w: 3, h: 1, icon: "straps",
+      description: "Sangles à boucles pour solidariser les plaques composites. Le montage libère son espace de rangement.",
+      attachment: { target: "armor", slot: "straps" },
+    },
+    powerCell: {
+      name: "Cellule d’extension", short: "CELLULE", category: "attachment", color: "#7da4a0", w: 2, h: 2, icon: "powerCell",
+      description: "Module d’énergie qui se verrouille sur le bloc d’alimentation. Le montage libère son espace de rangement.",
+      attachment: { target: "battery", slot: "cell" },
+    },
     armor: {
       name: "Plaques composites", short: "PLAQUES", category: "equipment", color: "#88919a", w: 3, h: 2, icon: "armor",
       description: "Jeu de plaques balistiques de remplacement pour une mission prolongée.",
@@ -193,6 +279,19 @@
       description: "Outils compacts pour les réparations et ouvertures d’urgence.",
     },
   };
+  // Accessoires montables : identifiant, cible et emplacement.
+  const ATTACHMENTS = Object.entries(ITEM_DEFS)
+    .filter(([, def]) => def.attachment)
+    .map(([id, def]) => ({ id, ...def.attachment }));
+
+  function validAttachments(defId, source) {
+    const attachments = {};
+    for (const { target, slot } of ATTACHMENTS) {
+      if (target === defId && source?.[slot] === true) attachments[slot] = true;
+    }
+    return attachments;
+  }
+
 
   const I = (defId, options = {}) => ({ defId, ...options });
 
@@ -261,9 +360,15 @@
     },
     {
       id: "protocol-12", number: 12, title: "Protocole noir", difficulty: "Maître", case: [12, 8], storage: [16, 10], health: 38, par: 390,
-      objective: "Dernier contrôle : opérateur rétabli, optique montée, coffre vide et 8 cases libres.",
+      objective: "Contrôle intégral : opérateur rétabli, optique montée, coffre vide et 8 cases libres.",
       conditions: { minHealth: 100, attachedScope: true, minFreeCells: 8 },
       items: [I("relic"), I("sample"), I("magnum", { loaded: 0 }), I("smg", { loaded: 0 }), I("shotgun", { loaded: 0 }), I("rifle", { loaded: 0 }), I("pistol", { loaded: 0 }), I("knife"), I("scope"), I("ammo9", { quantity: 30 }), I("ammo9", { quantity: 24 }), I("ammo9", { quantity: 18 }), I("shells", { quantity: 6 }), I("shells", { quantity: 6 }), I("rifleAmmo", { quantity: 10 }), I("rifleAmmo", { quantity: 10 }), I("magnumAmmo", { quantity: 6 }), I("greenHerb"), I("redHerb"), I("spray"), I("ration"), I("grenade"), I("flash")],
+    },
+    {
+      id: "protocol-13", number: 13, title: "Arsenal moderne", difficulty: "Élite", case: [11, 7], storage: [16, 10], health: 60, par: 360,
+      objective: "Équipez l’arsenal moderne : lunette ZF-4, viseur holographique et poignée montés, opérateur rétabli, 10 cases libres.",
+      conditions: { minHealth: 100, mounted: ["scope4", "holo", "foregrip"], minFreeCells: 10 },
+      items: [I("marksman", { loaded: 0 }), I("carbine", { loaded: 6 }), I("combatShotgun", { loaded: 2 }), I("pdw", { loaded: 10 }), I("pistol", { loaded: 4 }), I("scope4"), I("holo"), I("foregrip"), I("suppressor"), I("tubeExt"), I("laser"), I("ammo556", { quantity: 10 }), I("ammo556", { quantity: 14 }), I("ammo57", { quantity: 25 }), I("shells", { quantity: 6 }), I("ammo9", { quantity: 8 }), I("greenHerb"), I("redHerb"), I("spray"), I("ration"), I("grenade"), I("keycard")],
     },
   ];
 
@@ -353,7 +458,9 @@
       }
     }
 
-    const unlocked = Math.max(1, Math.min(CAMPAIGN.length, Math.trunc(Number(parsed.unlocked) || 1)));
+    // Une campagne déjà terminée débloque aussi les contrats ajoutés depuis.
+    const unlocked = parsed.campaignComplete === true ? CAMPAIGN.length
+      : Math.max(1, Math.min(CAMPAIGN.length, Math.trunc(Number(parsed.unlocked) || 1)));
     const current = Math.max(0, Math.min(CAMPAIGN.length - 1, Math.trunc(Number(parsed.current) || 0)));
     return {
       schemaVersion: SAVE_SCHEMA,
@@ -396,10 +503,9 @@
       rot: source.rot === 1 ? 1 : 0,
       quantity: def.ammo ? boundedInteger(source.quantity, 0, 9999, def.ammo.defaultQuantity) : null,
       loaded: def.weapon ? boundedInteger(source.loaded, 0, def.weapon.capacity, 0) : null,
-      attachments: {},
+      attachments: validAttachments(source.defId, source.attachments),
     };
     if (!Number.isInteger(item.x) || !Number.isInteger(item.y)) return null;
-    if (def.weapon && source.attachments?.scope === true && source.defId === "rifle") item.attachments.scope = true;
     return item;
   }
 
@@ -411,7 +517,7 @@
         defId: spec.defId,
         loaded: def.weapon ? boundedInteger(spec.loaded, 0, def.weapon.capacity, Math.min(3, def.weapon.capacity)) : null,
         quantity: def.ammo ? boundedInteger(spec.quantity, 0, 9999, def.ammo.defaultQuantity) : null,
-        attachments: def.weapon && spec.attachments?.scope === true && spec.defId === "rifle" ? { scope: true } : {},
+        attachments: validAttachments(spec.defId, spec.attachments),
       };
     });
   }
@@ -546,11 +652,13 @@
     }));
     if ([...ammoTypes].some(type => !ammoStateIsReachable(initial, items, type))) return false;
 
-    const initialAttached = initial.filter(item => item.defId === "rifle" && item.attachments?.scope).length;
-    const currentAttached = items.filter(item => item.defId === "rifle" && item.attachments?.scope).length;
-    const initialScopes = (initialCounts.get("scope") || 0) + initialAttached;
-    const currentScopes = (currentCounts.get("scope") || 0) + currentAttached;
-    if (currentScopes !== initialScopes || currentAttached < initialAttached) return false;
+    for (const { id, target, slot } of ATTACHMENTS) {
+      const initialAttached = initial.filter(item => item.defId === target && item.attachments?.[slot]).length;
+      const currentAttached = items.filter(item => item.defId === target && item.attachments?.[slot]).length;
+      const initialTotal = (initialCounts.get(id) || 0) + initialAttached;
+      const currentTotal = (currentCounts.get(id) || 0) + currentAttached;
+      if (currentTotal !== initialTotal || currentAttached < initialAttached) return false;
+    }
 
     return healingStateIsReachable(initial, level.health ?? 100, items, health);
   }
@@ -986,21 +1094,21 @@
 
     if (def.ammo) {
       const weapon = findCompatibleWeapon(item);
-      return weapon ? { type: "load", label: `Charger ${getDef(weapon).short}`, icon: "＋" } : null;
+      return weapon ? { type: "load", label: `Charger ${getDef(weapon).short}`, icon: "load" } : null;
     }
 
     if (def.combine) {
       const partner = state.items.find(other => other.uid !== item.uid && other.defId === def.combine.with);
-      if (partner) return { type: "combine", label: "Combiner les plantes", icon: "✚", partnerUid: partner.uid };
+      if (partner) return { type: "combine", label: "Combiner les plantes", icon: "heal", partnerUid: partner.uid };
     }
 
     if (def.healing && state.health < 100) {
-      return { type: "heal", label: `Utiliser (+${Math.min(def.healing.amount, 100 - state.health)} %)`, icon: "✚" };
+      return { type: "heal", label: `Utiliser (+${Math.min(def.healing.amount, 100 - state.health)} %)`, icon: "heal" };
     }
 
     if (def.attachment) {
       const target = state.items.find(other => other.defId === def.attachment.target && !other.attachments?.[def.attachment.slot]);
-      if (target) return { type: "attach", label: `Monter sur ${getDef(target).short}`, icon: "⌁", targetUid: target.uid };
+      if (target) return { type: "attach", label: `Monter sur ${getDef(target).short}`, icon: "attach", targetUid: target.uid };
     }
 
     return null;
@@ -1092,7 +1200,7 @@
       state.actions++;
       removeItem(item.uid, target.uid);
       restoreFocusUid = target.uid;
-      toast(`${def.name} montée sur ${getDef(target).name}.`, "success");
+      toast(`Montage effectué : ${def.name} sur ${getDef(target).name}.`, "success");
       sound("combine");
     }
 
@@ -1207,13 +1315,12 @@
       sound("error");
       return;
     }
-    if (conditions.attachedScope) {
-      const scopedRifle = state.items.some(item => item.defId === "rifle" && item.attachments?.scope);
-      if (!scopedRifle) {
-        toast("La lunette OX-2 doit être montée sur la carabine.", "error");
-        sound("error");
-        return;
-      }
+    const missingMount = requiredMounts(conditions).find(id => !isMounted(id));
+    if (missingMount) {
+      const { target } = ITEM_DEFS[missingMount].attachment;
+      toast(`Montage requis : ${ITEM_DEFS[missingMount].name} sur ${ITEM_DEFS[target].name}.`, "error");
+      sound("error");
+      return;
     }
     if (conditions.minFreeCells) {
       const free = getFreeCells();
@@ -1248,9 +1355,11 @@
     if (state.mode !== "campaign" || progressionSaved) clearActiveSession();
 
     dom.resultSeal.textContent = rank;
+    dom.resultCard.classList.add("has-art");
+    dom.resultCard.style.setProperty("--art", `url("${contractArt(state.level)}")`);
     dom.resultTitle.textContent = rank === "S" ? "Chargement exemplaire" : rank === "A" ? "Chargement approuvé" : rank === "B" ? "Mission accomplie" : "Chargement acceptable";
     dom.resultSummary.textContent = progress.campaignComplete && state.levelIndex >= CAMPAIGN.length - 1
-      ? "Campagne terminée. Le Protocole noir est maîtrisé."
+      ? "Campagne terminée. L’arsenal moderne est opérationnel : tous les protocoles sont maîtrisés."
       : state.autoSortUsed ? "Contrat validé avec assistance de rangement." : "Tout le matériel a été sécurisé selon le protocole.";
     if (!progressionSaved) dom.resultSummary.textContent += " Progression non enregistrée sur cet appareil.";
     dom.resultScore.textContent = String(score).padStart(6, "0");
@@ -1387,44 +1496,48 @@
     const def = getDef(item);
     const rotation = item.rot ? 90 : 0;
     const quantity = def.ammo ? `<span class="item-quantity">${item.quantity}</span>` : "";
-    const ammo = def.weapon ? `<span class="item-ammo">${item.loaded}/${def.weapon.capacity}${item.attachments?.scope ? " · OX" : ""}</span>` : "";
+    const ammo = def.weapon ? `<span class="item-ammo">${item.loaded}/${def.weapon.capacity}${item.defId === "rifle" && item.attachments?.scope ? " · OX" : ""}</span>` : "";
+    const shown = spriteVariant(item)?.slots || [];
+    const mods = mountedAttachments(item).filter(id => !shown.includes(ITEM_DEFS[id].attachment.slot));
+    const modsHtml = mods.length ? `<span class="item-mods">${mods.map(id => iconHtml(ITEM_DEFS[id].icon)).join("")}</span>` : "";
     return `<div class="item-shell">
-      <div class="item-art" style="transform:rotate(${rotation}deg)">${iconSvg(def.icon)}</div>
-      <span class="item-label">${def.short}</span>${quantity}${ammo}
+      <div class="item-art${rotation ? " is-rotated" : ""}">${iconHtml(spriteFor(item))}</div>
+      <span class="item-label">${def.short}</span>${quantity}${ammo}${modsHtml}
     </div>`;
   }
 
-  function iconSvg(type) {
-    const common = `viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"`;
-    const stroke = `fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"`;
-    switch (type) {
-      case "pistol": return `<svg ${common}><g ${stroke}><path d="M18 24h62l13 9-22 7H49l-7 22H27l4-24H18z"/><path d="M77 25v9M34 38h18"/></g></svg>`;
-      case "magnum": return `<svg ${common}><g ${stroke}><path d="M13 26h70l20 9-29 6H48L39 62H23l7-23H13z"/><circle cx="58" cy="36" r="8"/><path d="M83 28v10"/></g></svg>`;
-      case "shotgun": return `<svg ${common}><g ${stroke}><path d="M8 31h74l27 7-27 7H8l9-7z"/><path d="M34 45l-8 14H14l5-16M73 30l10-13h16l-7 16"/></g></svg>`;
-      case "rifle": return `<svg ${common}><g ${stroke}><path d="M5 31h82l27 7-27 7H5l11-7z"/><path d="M44 45l-8 15H22l7-15M78 31l8-13h17l-6 15"/><rect x="55" y="21" width="27" height="8" rx="3"/></g></svg>`;
-      case "smg": return `<svg ${common}><g ${stroke}><path d="M16 24h70l18 12-25 8H44L31 61H18l8-21H16z"/><path d="M51 44v17h14l-3-17M75 24v-9h15v10"/></g></svg>`;
-      case "knife": return `<svg ${common}><g ${stroke}><path d="M8 38l76-15 24 10-26 12z"/><path d="M12 38l-2 12h28l8-10"/></g></svg>`;
-      case "ammo": return `<svg ${common}><g ${stroke}><rect x="16" y="17" width="88" height="40" rx="3"/><path d="M30 45V29m15 16V25m15 20V29m15 16V25m15 20V29"/></g></svg>`;
-      case "ammoLong": return `<svg ${common}><g ${stroke}><rect x="12" y="18" width="96" height="39" rx="3"/><path d="M27 48l4-22h7l4 22m13 0l4-22h7l4 22m13 0l4-22h7l4 22"/></g></svg>`;
-      case "shells": return `<svg ${common}><g ${stroke}><rect x="15" y="18" width="90" height="38" rx="3"/><path d="M30 46V26h11v20zm24 0V26h11v20zm24 0V26h11v20"/></g></svg>`;
-      case "magnumAmmo": return `<svg ${common}><g ${stroke}><rect x="15" y="19" width="90" height="37" rx="3"/><circle cx="35" cy="37" r="9"/><circle cx="60" cy="37" r="9"/><circle cx="85" cy="37" r="9"/></g></svg>`;
-      case "herb": return `<svg ${common}><g ${stroke}><path d="M60 62V30M58 41C39 39 31 28 28 13c18 1 29 10 30 28zm4 2c18-2 28-12 30-28-17 1-28 11-30 28zM58 53C44 52 37 44 35 33c13 1 21 7 23 20z"/></g></svg>`;
-      case "mixedHerb": return `<svg ${common}><g ${stroke}><path d="M60 62V30M58 41C39 39 31 28 28 13c18 1 29 10 30 28zm4 2c18-2 28-12 30-28-17 1-28 11-30 28z"/><circle cx="60" cy="38" r="25" stroke-dasharray="7 7"/></g></svg>`;
-      case "spray": return `<svg ${common}><g ${stroke}><path d="M43 16h34v45H43zM49 9h22v7H49zM77 24h13"/><path d="M55 34h10m-5-5v10"/></g></svg>`;
-      case "ration": return `<svg ${common}><g ${stroke}><path d="M24 21h72l8 15-8 16H24L16 36z"/><path d="M41 28h38M41 36h31M41 44h25"/></g></svg>`;
-      case "grenade": return `<svg ${common}><g ${stroke}><path d="M43 25h34l8 12-5 24H40l-5-24z"/><path d="M50 25v-9h22v9M72 17l12-7 8 8-12 7"/><path d="M46 38h28M45 49h30"/></g></svg>`;
-      case "flash": return `<svg ${common}><g ${stroke}><rect x="37" y="17" width="46" height="45" rx="5"/><path d="M48 17V9h24v8M46 30h28M46 41h28M46 52h28"/></g></svg>`;
-      case "mine": return `<svg ${common}><g ${stroke}><path d="M14 47l12-27h68l12 27z"/><path d="M27 33h66M45 20v27M75 20v27"/><circle cx="60" cy="34" r="7"/></g></svg>`;
-      case "scope": return `<svg ${common}><g ${stroke}><path d="M12 37h96M29 27h62l8 10-8 10H29l-8-10z"/><path d="M40 27v20M80 27v20"/></g></svg>`;
-      case "armor": return `<svg ${common}><g ${stroke}><path d="M28 14l32 10 32-10 10 17-16 31H34L18 31z"/><path d="M60 24v38M29 36h62"/></g></svg>`;
-      case "battery": return `<svg ${common}><g ${stroke}><rect x="24" y="17" width="72" height="43" rx="4"/><path d="M42 17V10h14v7m9 0V10h14v7M41 38h15m-8-7v14M68 38h14"/></g></svg>`;
-      case "keycard": return `<svg ${common}><g ${stroke}><rect x="12" y="16" width="96" height="44" rx="5"/><circle cx="36" cy="38" r="10"/><path d="M55 28h38M55 38h28M55 48h34"/></g></svg>`;
-      case "relic": return `<svg ${common}><g ${stroke}><path d="M60 8l35 20v28L60 67 25 56V28z"/><path d="M60 8v59M25 28l35 19 35-19M39 20l42 23"/></g></svg>`;
-      case "sample": return `<svg ${common}><g ${stroke}><path d="M43 10h34v11l-5 5v33H48V26l-5-5z"/><path d="M49 39h22M52 49h16"/><circle cx="60" cy="33" r="4"/></g></svg>`;
-      case "radio": return `<svg ${common}><g ${stroke}><rect x="31" y="19" width="58" height="43" rx="4"/><path d="M43 19V7M42 32h36M43 43h18M75 44v7"/><circle cx="75" cy="52" r="5"/></g></svg>`;
-      case "toolkit": return `<svg ${common}><g ${stroke}><rect x="16" y="24" width="88" height="38" rx="4"/><path d="M42 24v-9h36v9M16 39h88M53 35h14v9H53z"/></g></svg>`;
-      default: return `<svg ${common}><rect x="18" y="14" width="84" height="46" rx="6" ${stroke}/></svg>`;
-    }
+  // Sprites raster générés : scripts/generate-sprites.py et scripts/generate-sheet-sprites.py.
+  function mountedAttachments(item) {
+    return ATTACHMENTS.filter(({ target, slot }) => target === item.defId && item.attachments?.[slot]).map(({ id }) => id);
+  }
+
+  // Sprites d'armes équipées : la variante s'affiche quand tous ses emplacements sont montés.
+  const SPRITE_VARIANTS = [
+    { defId: "rifle", slots: ["scope"], sprite: "rifleScoped" },
+    { defId: "marksman", slots: ["scope"], sprite: "marksmanScoped" },
+    { defId: "carbine", slots: ["optic", "grip"], sprite: "carbineKitted" },
+  ];
+
+  function spriteVariant(item) {
+    return SPRITE_VARIANTS.find(({ defId, slots }) => defId === item.defId && slots.every(slot => item.attachments?.[slot]));
+  }
+
+  function spriteFor(item) {
+    return spriteVariant(item)?.sprite || getDef(item).icon;
+  }
+
+  function iconHtml(type) {
+    return `<img src="sprites/${type}.webp" alt="" draggable="false" decoding="async" />`;
+  }
+
+  // Accessoires à monter pour valider : `mounted` (liste d'identifiants) et l'ancien `attachedScope`.
+  function requiredMounts(conditions) {
+    return [...(conditions.attachedScope ? ["scope"] : []), ...(conditions.mounted || [])];
+  }
+
+  function isMounted(id) {
+    const { target, slot } = ITEM_DEFS[id].attachment;
+    return state.items.some(item => item.defId === target && item.attachments?.[slot]);
   }
 
   function objectiveChecks() {
@@ -1433,9 +1546,9 @@
     const storageCount = state.items.filter(item => item.container === "storage").length;
     const checks = [{ done: storageCount === 0, label: storageCount === 0 ? "Coffre vidé" : `Coffre : ${storageCount} objet${storageCount > 1 ? "s" : ""} restant${storageCount > 1 ? "s" : ""}` }];
     if (conditions.minHealth) checks.push({ done: state.health >= conditions.minHealth, label: `État opérateur : ${state.health} / ${conditions.minHealth} %` });
-    if (conditions.attachedScope) {
-      const done = state.items.some(item => item.defId === "rifle" && item.attachments?.scope);
-      checks.push({ done, label: done ? "Optique OX-2 montée" : "Monter l’optique OX-2" });
+    for (const id of requiredMounts(conditions)) {
+      const done = isMounted(id);
+      checks.push({ done, label: done ? `${ITEM_DEFS[id].short} en place` : `Monter ${ITEM_DEFS[id].short} sur ${ITEM_DEFS[ITEM_DEFS[id].attachment.target].short}` });
     }
     if (conditions.minFreeCells) {
       const free = getFreeCells();
@@ -1499,7 +1612,7 @@
     const ordered = state.items.filter(entry => entry.container === item.container);
     const index = ordered.findIndex(entry => entry.uid === item.uid) + 1;
     dom.selectionIndex.textContent = `${String(index).padStart(2, "0")} / ${String(ordered.length).padStart(2, "0")}`;
-    dom.inspectorArt.innerHTML = iconSvg(def.icon);
+    dom.inspectorArt.innerHTML = iconHtml(spriteFor(item));
     dom.inspectorArt.style.color = def.color;
     dom.inspectorCategory.textContent = CATEGORY_LABELS[def.category] || "OBJET";
     dom.inspectorName.textContent = def.name;
@@ -1508,13 +1621,16 @@
     dom.inspectorPosition.textContent = `${containerLabel(item.container)} · ${String.fromCharCode(65 + item.x)}${item.y + 1}`;
 
     if (def.weapon) {
-      dom.inspectorState.textContent = `${item.loaded}/${def.weapon.capacity} ${def.weapon.ammoLabel}${item.attachments?.scope ? " · OX-2 montée" : ""}`;
+      const mods = mountedAttachments(item).map(id => ITEM_DEFS[id].short).join(", ");
+      dom.inspectorState.textContent = `${item.loaded}/${def.weapon.capacity} ${def.weapon.ammoLabel}${mods ? ` · ${mods}` : ""}`;
     } else if (def.ammo) {
       dom.inspectorState.textContent = `${item.quantity} cartouche${item.quantity > 1 ? "s" : ""}`;
     } else if (def.healing) {
       dom.inspectorState.textContent = `Soin +${def.healing.amount} %`;
     } else if (def.combine) {
       dom.inspectorState.textContent = "Combinable";
+    } else if (mountedAttachments(item).length) {
+      dom.inspectorState.textContent = `Équipé : ${mountedAttachments(item).map(id => ITEM_DEFS[id].short).join(", ")}`;
     } else {
       dom.inspectorState.textContent = "Intact";
     }
@@ -1522,7 +1638,7 @@
     const special = getSpecialAction(item);
     dom.specialButton.hidden = !special;
     if (special) {
-      dom.specialButton.innerHTML = `<span aria-hidden="true">${special.icon}</span> ${special.label}`;
+      dom.specialButton.innerHTML = `${uiIcon(special.icon)} ${special.label}`;
     }
   }
 
@@ -1537,6 +1653,16 @@
     dom.validateButton.disabled = locked;
   }
 
+  // Pictogramme généré (art/ui), teinté par la couleur du bouton via un masque CSS.
+  function uiIcon(name) {
+    return `<span class="ui-icon" style="--icon: url('art/ui/${name}.webp')" aria-hidden="true"></span>`;
+  }
+
+  // Illustration générée du contrat (scripts/generate-art.py).
+  function contractArt(level) {
+    return `art/contracts/${level.id.startsWith("random-") ? "random" : level.id}.webp`;
+  }
+
   function renderContracts() {
     dom.contractsGrid.replaceChildren();
     const fragment = document.createDocumentFragment();
@@ -1545,7 +1671,8 @@
       const best = progress.best[level.id];
       const button = document.createElement("button");
       button.type = "button";
-      button.className = `contract-card${state?.mode === "campaign" && state.level.id === level.id ? " is-current" : ""}`;
+      button.className = `contract-card has-art${state?.mode === "campaign" && state.level.id === level.id ? " is-current" : ""}`;
+      button.style.setProperty("--art", `url("${contractArt(level)}")`);
       button.dataset.number = String(level.number).padStart(2, "0");
       button.disabled = !unlocked;
       button.dataset.levelIndex = String(level.number - 1);
@@ -1905,7 +2032,7 @@
       : progress.campaignComplete ? "Campagne terminée — revoir le Protocole noir"
         : hasProgress ? `Poursuivre au protocole ${String(level.number).padStart(2, "0")} — ${level.title}` : "Aucune progression";
     dom.soundButton.classList.toggle("is-muted", muted);
-    dom.soundButton.textContent = muted ? "×" : "♪";
+    dom.soundButton.innerHTML = uiIcon(muted ? "mute" : "sound");
     dom.soundButton.setAttribute("aria-pressed", muted ? "false" : "true");
     dom.soundButton.setAttribute("aria-label", muted ? "Activer le son" : "Couper le son");
     dom.soundButton.title = muted ? "Activer le son" : "Couper le son";
@@ -2000,6 +2127,10 @@
         I("pistol", { loaded: 2 }), I("magnum", { loaded: 1 }), I("shotgun", { loaded: 0 }), I("rifle", { loaded: 3 }), I("smg", { loaded: 12 }), I("knife"),
         I("ammo9", { quantity: 30 }), I("ammo9", { quantity: 18 }), I("shells", { quantity: 6 }), I("shells", { quantity: 5 }), I("rifleAmmo", { quantity: 10 }), I("magnumAmmo", { quantity: 6 }),
         I("greenHerb"), I("redHerb"), I("spray"), I("ration"), I("grenade"), I("flash"), I("mine"), I("scope"), I("armor"), I("battery"), I("radio"), I("toolkit"), I("keycard"), I("relic"), I("sample"),
+        I("antenna"), I("coolant"), I("straps"), I("powerCell"),
+        // Armes modernes et accessoires, livrés dans la mallette
+        ...["marksman", "combatShotgun", "carbine", "pdw", "ammo556", "ammo57", "suppressor", "scope4", "holo", "foregrip", "tubeExt", "extMag", "laser"]
+          .map(defId => I(defId, { container: "case", ...(ITEM_DEFS[defId].weapon ? { loaded: 2 } : {}) })),
       ],
     };
   }
